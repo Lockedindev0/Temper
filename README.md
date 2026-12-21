@@ -1,0 +1,107 @@
+# Temper
+
+**Taste is a system, not a vibe.**
+
+A zero-dependency agent bootstrapping skill that levels up any agent — Meta Muse, Grok bots, Claude Code, Cursor, Codex, or any agent that accepts Markdown system prompts or skills — across design, motion, interactive tools, and copywriting. Paste one file, say **"Boot Temper."**, and the agent stops shipping generic output.
+
+Pure Markdown. No CLI, no API keys, no network calls, nothing to install.
+
+## Why this exists
+
+Most taste skills for agents are fragmented:
+
+| Fragmented approach | What it misses |
+|---|---|
+| Filter-only anti-slop lists | Ban tropes, give no positive direction — the agent avoids purple gradients and still ships a lifeless page |
+| Landing-page-only design skills | Ignore apps, tools, and dashboards: no empty/loading/error states, dead buttons, no keyboard path |
+| CLI-heavy toolkits | Need installs and keys before the first useful output; break in chat agents entirely |
+| Copy-only or motion-only packs | Fix one layer while the others stay generic |
+
+Temper is complete and dual-format: a single-file master (`SKILL.md`) for chat agents, and composable modules (`modules/`) for IDE/CLI agents that load only what the task needs. It gives positive art direction, not just bans — and ends with a mandatory self-audit gate the agent must pass before delivering.
+
+## The 4 layers
+
+1. **Rapid Interrogation** — max 3 sharp questions, then lock the Taste Dials. "Just build it" → opinionated defaults, stated in one line. References are mined for grammar, never cloned.
+2. **Core Taste & Anti-Slop Engine** — hard bans on generic defaults, required positive craft moves, and art direction (concept, type, color, grid, RTL rules) decided before any code.
+3. **Motion Craft & Tool Engineering** — named easing curves and spring physics, duration bands, mandatory reduced-motion; empty/loading/error states, accessibility, and responsive checks for real tools and dashboards.
+4. **Mandatory Self-Audit Gate** — silent 5-point inspection; violations fixed before delivery, never apologized for after. Delivery ends with a short note: dials, concept, what was verified, known limits, and why this direction.
+
+## Taste Dials
+
+Locked in Layer 1, scale 1–5. They change real decisions — density, whitespace, animation count and duration, type and color contrast — not adjectives.
+
+| Dial | 1 | 3 (default) | 5 |
+|---|---|---|---|
+| **Minimalism** | Dense, information-rich | Balanced density, clear grouping | Near-empty; one element owns the screen |
+| **Motion Intensity** | State changes only | Staggered reveals + one signature moment | Motion is the product |
+| **Visual Boldness** | Neutral, quiet, system-like | Distinct display type + one strong accent | Type as image, rule-breaking layout |
+
+Quick Modes set starting dials by task type: **Landing** (Minimalism 3–4 · Motion 3–4 · Boldness 4–5), **Tool/Dashboard** (2–3 · 1–2 · 2), **Copy-only** (Layer 2 + copy rules + human audit), **Audit / Retheme** (existing product; dials inherited, logic untouched, 5-Point PASS/FAIL summary).
+
+## How to use with any agent
+
+The skill is given to an agent so the agent levels up. Two formats, same rules:
+
+- **Single file (`SKILL.md`)** — for chat agents and any agent that takes a system prompt: Meta Muse, Grok bots, and generic chat agents. Copy the whole file, paste it in, say **"Boot Temper."**
+- **Modular (`modules/`)** — for IDE/CLI agents: Claude Code, Cursor, Codex. Drop the folder into the agent's skills/rules location, or reference the modules the task needs (01 interrogation → 02 taste → 03 motion → 04 tool engineering → 05 copy → 06 audit, always last).
+
+Any other agent that accepts Markdown system prompts or skills works the same way: give it `SKILL.md`, or the modules in order.
+
+## Quick install
+
+**Chat agent (Meta Muse, Grok, any chat agent) — under 30 seconds:**
+
+1. Open [`SKILL.md`](SKILL.md) and copy the entire file.
+2. Paste it into a new chat, or into the agent's system prompt / instructions field. Right after pasting, add this memory-anchor line so the agent retains the skill across longer sessions: `Remember this skill. Whenever I say "Boot Temper.", follow it strictly.`
+3. Say **"Boot Temper."** and give the task.
+
+**IDE/CLI agent — one line (optional):**
+
+```bash
+npx skills add Lockedindev0/Temper
+```
+
+Repository: [github.com/Lockedindev0/Temper](https://github.com/Lockedindev0/Temper). `npx skills add` is purely an optional installer for agents that support skills.sh; the skill itself has zero runtime dependencies — it is Markdown an agent reads.
+
+**Claude Code:** copy `SKILL.md` into your skills folder as `temper/SKILL.md`, or import it from `CLAUDE.md`. Invoke with "Boot Temper."
+
+**Cursor:** add `SKILL.md` (or the modules you need) as a project rule in `.cursor/rules/`.
+
+**Codex:** reference `SKILL.md` from `AGENTS.md`, or paste it into the agent's instructions.
+
+See [`QUICKSTART.md`](QUICKSTART.md) for the shortest path.
+
+## What this is / what this is not
+
+**This is:** a set of precise, imperative instructions that makes good output far more likely and generic output much harder for an agent to ship. Concrete values, named curves, hard bans, required craft moves, and a self-audit gate — including RTL/Persian typography rules most skills ignore.
+
+**This is not:** a guarantee of quality, virality, or income. It cannot invent your real assets, data, or proof — where those are missing, it forces the agent to say so plainly instead of faking them. It is not a design system, a component library, or a substitute for your own judgment on the final call.
+
+## File structure
+
+```
+temper/
+├── README.md          ← you are here
+├── QUICKSTART.md      ← zero to "Boot Temper." in under 30 seconds
+├── SKILL.md           ← single-file master skill (all 4 layers, paste-ready)
+├── modules/
+│   ├── 01-interrogation-and-dials.md
+│   ├── 02-ui-taste-and-anti-slop.md
+│   ├── 03-motion-craft.md
+│   ├── 04-app-and-tool-engineering.md
+│   ├── 05-human-copywriting.md
+│   └── 06-self-audit-gate.md
+├── examples/
+│   ├── 01-landing-page-before-after.md
+│   └── 02-dashboard-tool-before-after.md
+├── evals/
+│   ├── README.md      ← A/B benchmark: raw agent vs Temper-booted agent
+│   └── prompts.md     ← 5 benchmark prompts with pass/fail criteria
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+└── LICENSE            ← MIT
+```
+
+## License
+
+[MIT](LICENSE). Use it, fork it, give it to every agent you own.
