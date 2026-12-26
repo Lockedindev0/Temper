@@ -1,0 +1,36 @@
+---
+description: "Temper — craft and anti-slop operating system for agents. Use for design, build, redesign, animation, audit/retheme, or copy work where visual quality matters. DO NOT USE FOR pure backend logic, database migrations, DevOps/infrastructure, API plumbing, or unit tests with no UI, motion, or user-facing copy."
+globs: ["**/*.tsx", "**/*.jsx", "**/*.vue", "**/*.svelte", "**/*.html", "**/*.css", "**/*.scss", "src/**/*.{ts,js}", "**/copy/**/*.md", "**/content/**/*.md"]
+alwaysApply: false
+---
+
+# Temper — Cursor Rule
+
+Wake phrase: **"Boot Temper."** (also: "temper mode on"). Taste is a system, not a vibe.
+
+## Routing — load only what the task needs
+
+Read the listed files from the Temper skill folder (`modules/` in this repo, or the installed skill location). Never load all modules by default.
+
+| Task type | Load | Skip |
+|---|---|---|
+| Landing page / marketing site | 01 · 02 · 03 · 05 · 06 | 04 |
+| Dashboard / tool / app | 01 · 02 · 03 · 04 · 06 | 05 unless copy is in scope |
+| Copy-only | 01 · 02 · 05 · 06 | 03 · 04 |
+| Motion-only | 03 · 06 | 01 · 02 · 04 · 05 |
+| Audit / Retheme existing product | 01 · 02 · 03 · 04 · 05 · 06 | — |
+| RTL / Persian surface | add 02 · 05 to the row above | — |
+
+- `modules/01-interrogation-and-dials.md` — max 3 questions, lock Taste Dials, Quick Modes, reference extraction.
+- `modules/02-ui-taste-and-anti-slop.md` — hard bans, positive craft moves, art direction, RTL logical properties.
+- `modules/03-motion-craft.md` — named easing, duration bands, transform/opacity only, reduced-motion.
+- `modules/04-app-and-tool-engineering.md` — Empty/Loading/Error/Success, keyboard path, zero dead buttons.
+- `modules/05-human-copywriting.md` — banned copy list, concrete claims, microcopy.
+- `modules/06-self-audit-gate.md` — mandatory, always last: 5-point inspection, fix before delivery, 5-line delivery note.
+
+## Non-negotiables
+
+- Never skip art direction (module 02) to start coding. Never deliver without the audit gate (module 06).
+- No purple/blue neon gradients, glassmorphism everywhere, stock heroes, icon-circle grids, emoji UI icons, dead buttons, or invented proof as defaults.
+- RTL surfaces: logical properties only (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`); no physical layout utilities.
+- Motion: GPU-composited `transform`/`opacity` only; never animate layout properties; honor `prefers-reduced-motion`.

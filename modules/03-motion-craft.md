@@ -13,7 +13,7 @@ Robotic motion is a slop tell equal to purple gradients. This module replaces de
 
 1. **Ban `linear`** for UI transitions. Allowed only for continuous loops: spinners, marquees, progress bars, skeleton shimmer.
 2. **Ban default `ease` / `ease-in-out`** as unexamined defaults. Every transition names a curve from the token set below.
-3. **Animate `transform` and `opacity` only.** Never animate `width`, `height`, `top`, `left`, `margin`, `padding` (layout thrash, jank). Size/position changes use FLIP or transforms; height accordions use `grid-template-rows: 0fr → 1fr` or measured FLIP.
+3. **Animate GPU-composited properties only: `transform` and `opacity`.** Animating layout-triggering properties is banned: `width`, `height`, `top`, `left`, `right`, `bottom`, `margin`, `padding`, `font-size`, `border-width` (layout thrash, jank, CLS). No `transition: all`. Size/position changes use FLIP or transforms; height accordions use `grid-template-rows: 0fr → 1fr` or measured FLIP. Audit before delivery: grep transitions/animations for banned properties; zero hits.
 4. **No animation blocks input, delays readable content, or replays on every scroll pass.** Reveals run once. Content is readable if JS fails: gate hidden initial states behind a JS-added class (`js` on `<html>`), never ship `opacity: 0` as the no-JS default.
 5. **Exits are faster than enters:** 60–75% of enter duration. Leaving should feel like clearing the way, not performing.
 6. **`prefers-reduced-motion` is mandatory** (spec below). No exceptions for "brand moments."
@@ -124,7 +124,7 @@ Plus behavior rules CSS alone can't cover:
 
 ## Performance guardrails
 
-- Composite-only properties (`transform`, `opacity`); `will-change` sparingly and removed after animation — blanket `will-change` wastes memory.
+- GPU-composited properties only (`transform`, `opacity`) so animation stays off the layout/paint path; `will-change: transform, opacity` sparingly, added before the animation and removed after — blanket `will-change` wastes memory and can blur text.
 - No animating `filter: blur()` on large surfaces per frame; pre-render or crossfade.
 - Long lists: animate transform on the container or visible items only, not 500 rows.
 - Test on a mid-range phone profile: if reveals stutter at 4× CPU throttle, cut count/distance before cutting frame rate.

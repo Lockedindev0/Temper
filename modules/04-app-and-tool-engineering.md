@@ -91,6 +91,12 @@ Remember what users expect remembered:
 - Sort state visible (arrow + column highlight); filters show active count + one-click clear; search highlights or at least reports result count.
 - Charts: axis labels with units, zero baseline for bar charts, direct labeling over legends where space allows, colorblind-safe series palette (never red/green as the only distinction).
 
+## RTL-capable surfaces (tools and dashboards included)
+
+- Logical properties are mandatory in product UI, not only marketing pages: CSS `margin-inline-start/end`, `padding-inline`, `inset-inline-start/end`, `text-align: start`; Tailwind `ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`. Physical `ml-*`, `mr-*`, `pl-*`, `pr-*`, `left-*`, `right-*`, `text-left/right` are banned for layout.
+- Sidebars, table alignment, pagination, breadcrumbs, and directional icons mirror with `dir="rtl"`; charts' time axis, media controls, and code blocks stay LTR-isolated with `<bdi>` / `unicode-bidi: isolate` where embedded.
+- Audit before delivery: `grep -rE '\b(ml|mr|pl|pr|left|right)-|text-(left|right)\b' src/` returns zero layout hits, and the 375px check runs once with `dir="rtl"` when the product serves RTL users.
+
 ## Do / don't
 
 | Don't | Do |

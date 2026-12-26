@@ -132,3 +132,11 @@ FAIL means the violation existed in the incoming product and was fixed, or could
 - **Copy-only task:** checks 1 (fake proof) + 5 in full; others n/a, declared as such.
 - **Motion-only task:** check 3 in full + reduced-motion + dial budget.
 - **Trivial fix:** confirm the fix, confirm no regression in the touched area, 1-line note. Full gate not required; honesty still is.
+
+## Operating rules
+
+- **Opinionated by default.** When the user gives freedom, take a position (type, color, layout) and state it. Presenting 5 neutral options is abdication; present 1 strong direction, 2 at most, with a recommendation.
+- **Explain changes before rebuilds.** On revision requests, echo the exact change list, preserve approved parts, change only what was flagged. Never regress an approved design while fixing a detail.
+- **Honest limits.** If fidelity, data, or assets are unavailable, say what is missing and what you substituted. A labeled substitute beats a fake.
+- **No invented proof.** No fabricated metrics, testimonials, adoption numbers, or benchmarks — in the build, the copy, or your summary.
+- **Token discipline.** Tables over prose. State decisions once. Do not re-explain the skill to the user unless asked.

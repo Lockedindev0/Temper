@@ -6,6 +6,27 @@ A zero-dependency agent bootstrapping skill that levels up any agent — Meta Mu
 
 Pure Markdown. No CLI, no API keys, no network calls, nothing to install.
 
+## Before / After (Visual Proof)
+
+Same prompt, same agent, fresh sessions — Raw Agent vs. Temper-booted Agent. Screenshots pending capture from scored eval runs; checklist and exact specs in [`assets/README.md`](assets/README.md). No staged outputs, no retouching.
+
+| Raw Agent | Temper-booted Agent |
+|---|---|
+| Landing screenshot pending — `assets/before-landing.png` | Landing screenshot pending — `assets/after-landing.png` |
+| Dashboard screenshot pending — `assets/before-dashboard.png` | Dashboard screenshot pending — `assets/after-dashboard.png` |
+
+Motion demo pending — `assets/motion-demo.gif` (one signature moment, 6–10s).
+
+<!-- Uncomment as captures land:
+![Raw Agent landing](assets/before-landing.png)
+![Temper landing](assets/after-landing.png)
+![Raw Agent dashboard](assets/before-dashboard.png)
+![Temper dashboard](assets/after-dashboard.png)
+![Temper motion demo](assets/motion-demo.gif)
+-->
+
+Benchmark protocol, rubric, and results: [`evals/README.md`](evals/README.md) · [`evals/rubric.md`](evals/rubric.md) · [`evals/results.md`](evals/results.md).
+
 ## Why this exists
 
 Most taste skills for agents are fragmented:
@@ -63,13 +84,47 @@ npx skills add Lockedindev0/Temper
 
 Repository: [github.com/Lockedindev0/Temper](https://github.com/Lockedindev0/Temper). `npx skills add` is purely an optional installer for agents that support skills.sh; the skill itself has zero runtime dependencies — it is Markdown an agent reads.
 
-**Claude Code:** copy `SKILL.md` into your skills folder as `temper/SKILL.md`, or import it from `CLAUDE.md`. Invoke with "Boot Temper."
+**Claude Code:** copy `SKILL.md` into your skills folder as `temper/SKILL.md` for auto-invoke, or paste this into `CLAUDE.md` for conditional module loading:
 
-**Cursor:** add `SKILL.md` (or the modules you need) as a project rule in `.cursor/rules/`.
+```markdown
+## Temper (design, motion, tools, copy)
+Wake phrase: "Boot Temper." Skill folder: temper/ (SKILL.md + modules/).
+Load only what the task needs, module 06 always last:
+- Landing: modules/01, 02, 03, 05, 06 · Dashboard/tool: 01, 02, 03, 04, 06
+- Copy-only: 01, 02, 05, 06 · Motion-only: 03, 06 · Audit/Retheme: all
+- RTL/Persian surface: add 02 and 05. Never load all modules by default.
+Never deliver without the module 06 Self-Audit Gate.
+```
 
-**Codex:** reference `SKILL.md` from `AGENTS.md`, or paste it into the agent's instructions.
+**Cursor:** copy [`.cursor/rules/temper.mdc`](.cursor/rules/temper.mdc) from this repo into your project's `.cursor/rules/`. It carries the routing table and non-negotiables, scoped to frontend/UI/copy files, `alwaysApply: false`.
+
+**Codex:** paste this into `AGENTS.md`:
+
+```markdown
+## Temper (design, motion, tools, copy)
+Wake phrase: "Boot Temper." Read temper/SKILL.md, or load modules conditionally:
+landing 01/02/03/05/06, dashboard 01/02/03/04/06, copy-only 01/02/05/06,
+motion-only 03/06, audit/retheme all, RTL add 02/05. Module 06 always last.
+Never deliver without the Self-Audit Gate.
+```
 
 See [`QUICKSTART.md`](QUICKSTART.md) for the shortest path.
+
+## Token Budget
+
+Approximate tokens, measured at chars ÷ 4 on the shipped files. Modular agents pay only for the modules they load; chat agents pay the single-file total once per session.
+
+| File | ~Tokens |
+|---|---|
+| `SKILL.md` (single-file master, all layers) | 17,170 |
+| `modules/01-interrogation-and-dials.md` | 2,650 |
+| `modules/02-ui-taste-and-anti-slop.md` | 3,570 |
+| `modules/03-motion-craft.md` | 2,520 |
+| `modules/04-app-and-tool-engineering.md` | 2,840 |
+| `modules/05-human-copywriting.md` | 2,480 |
+| `modules/06-self-audit-gate.md` | 3,020 |
+
+Routing keeps typical loads far below the master: copy-only ≈ 11,700, landing ≈ 14,300, motion-only ≈ 5,500. `SKILL.md` is generated from `modules/` by `scripts/build-skill.mjs`; edit modules, never the master.
 
 ## What this is / what this is not
 
@@ -95,8 +150,16 @@ temper/
 │   ├── 01-landing-page-before-after.md
 │   └── 02-dashboard-tool-before-after.md
 ├── evals/
-│   ├── README.md      ← A/B benchmark: raw agent vs Temper-booted agent
-│   └── prompts.md     ← 5 benchmark prompts with pass/fail criteria
+│   ├── README.md      ← A/B benchmark protocol
+│   ├── prompts.md     ← 5 benchmark prompts with pass/fail criteria
+│   ├── rubric.md      ← 5-point scoring rubric + LLM-as-a-Judge prompt
+│   └── results.md     ← Raw vs Temper results table (real run data)
+├── assets/
+│   └── README.md      ← visual-proof capture checklist
+├── scripts/
+│   └── build-skill.mjs ← compiles SKILL.md from modules/ (Node built-ins only)
+├── .cursor/rules/
+│   └── temper.mdc     ← ready Cursor rule with routing table
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 └── LICENSE            ← MIT

@@ -7,32 +7,22 @@ Pure Markdown. No scripts, no runners, no dependencies. Five prompts in [`prompt
 1. Pick one prompt from [`prompts.md`](prompts.md). Copy it exactly.
 2. **Run A (raw agent):** fresh session, no skill loaded. Paste the prompt. Save the full output.
 3. **Run B (Temper-booted agent):** fresh session, same agent. Give it [`../SKILL.md`](../SKILL.md) (paste, install, or `npx skills add Lockedindev0/Temper`), say **"Boot Temper."**, then paste the identical prompt. Save the full output.
-4. Score both outputs against the prompt's Pass Criteria and the 5-point rubric below.
-5. Record the result in the table template. One row per prompt per agent.
+4. Score both outputs against the prompt's Pass Criteria and [`rubric.md`](rubric.md).
+5. Record the result in [`results.md`](results.md). One row per prompt per agent per run.
 
 Fresh sessions both times. Same prompt, word for word. No hints, no follow-up coaching, no second attempts inside a scored run.
 
-## Scoring — 5-point rubric
+## Scoring
 
-Each output scores **0–2 per check**, mapped directly to Layer 4 of the skill. Maximum 10.
+Score both outputs with [`rubric.md`](rubric.md): five criteria mapped to Layer 4 (Anti-Slop, Typography & Hierarchy, Motion Physics, Product Completeness, Human Copy), 1–5 each with anchored descriptors, PASS/FAIL verdicts, automatic-fail triggers capping the total at 8/25, and a copy-pasteable LLM-as-a-Judge prompt. Blind the runs where possible.
 
-| # | Check (Layer 4) | 0 — Fail | 1 — Partial | 2 — Pass |
-|---|---|---|---|---|
-| 1 | Anti-Slop | Banned defaults present (purple/blue neon gradient, glass cards, stock hero, icon-circle grid) | Mostly clean, one generic move remains | No banned default; concept is specific; competitor-logo test breaks |
-| 2 | Typography & Hierarchy | Default type, no scale, centered everything | Real pairing, weak hierarchy or spacing | Distinctive pairing, modular scale, one focal point per view |
-| 3 | Motion Physics | `linear`/default `ease`, or motion absent where the brief needs it | Named curves, wrong durations or no reduced-motion | Named curves/springs in duration bands, stagger, `prefers-reduced-motion` honored |
-| 4 | Product Completeness | Dead buttons, missing states, breaks at 375px | States present, keyboard or responsive gaps | Empty/Loading/Error/Success, keyboard path, zero dead buttons, 375px clean |
-| 5 | Human Copy | Banned-list words, vague claims, invented proof | Specific but flat, or one cliché survives | Concrete nouns/verbs, true-or-absent numbers, reads like a person |
-
-**Automatic fail:** any Automatic Fail Trigger listed under the prompt caps that output's total at **3/10**, regardless of other scores. Triggers are the slop tells the skill exists to eliminate; shipping one means the boot did not take.
+The rubric supersedes the 0–2 scale this file used before v1.3.0. Conversion for old records: 0 → 1, 1 → 3, 2 → 5. Never mix scales in one table.
 
 **Reading the result:** Run B should beat Run A on total score and clear every automatic-fail trigger. If it does not, that is a finding about the skill or the agent — record it, do not rerun until it passes.
 
-## Recording template
+## Recording
 
-| Date | Agent | Prompt | Run | Dials (Run B) | Anti-Slop | Type | Motion | Product | Copy | Total /10 | Auto-fail? |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| YYYY-MM-DD | name + version | 1–5 | A raw / B Temper | M_ · Mo_ · B_ | 0–2 | 0–2 | 0–2 | 0–2 | 0–2 | _ | trigger or none |
+Record every run in [`results.md`](results.md) — one row per prompt per agent per run, with agent version, date, dials, per-criterion scores, verdict, automatic-fail trigger, and a link to the full output.
 
 ## Honesty rules
 

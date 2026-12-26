@@ -23,20 +23,38 @@ itself has zero runtime dependencies. Then say: **Boot Temper.**
 
 ## Claude Code
 
-1. Copy `SKILL.md` to your skills folder as `temper/SKILL.md`
-   (or import it from `CLAUDE.md`).
-2. Say: **Boot Temper.**
+Copy `SKILL.md` to your skills folder as `temper/SKILL.md` for auto-invoke,
+or paste into `CLAUDE.md`:
+
+```markdown
+## Temper (design, motion, tools, copy)
+Wake phrase: "Boot Temper." Skill folder: temper/ (SKILL.md + modules/).
+Load only what the task needs, module 06 always last:
+- Landing: modules/01, 02, 03, 05, 06 · Dashboard/tool: 01, 02, 03, 04, 06
+- Copy-only: 01, 02, 05, 06 · Motion-only: 03, 06 · Audit/Retheme: all
+- RTL/Persian surface: add 02 and 05. Never load all modules by default.
+Never deliver without the module 06 Self-Audit Gate.
+```
 
 ## Cursor
 
-1. Add `SKILL.md` as a project rule in `.cursor/rules/`
-   (or add only the `modules/` files the task needs).
-2. Say: **Boot Temper.**
+Copy [`.cursor/rules/temper.mdc`](.cursor/rules/temper.mdc) into your
+project's `.cursor/rules/`. Routing and non-negotiables included,
+scoped to frontend/UI/copy files.
 
 ## Codex / any other agent
 
-Reference `SKILL.md` from `AGENTS.md`, or paste it into the agent's
-instructions. Any agent that accepts Markdown system prompts or skills works.
+Paste into `AGENTS.md`:
+
+```markdown
+## Temper (design, motion, tools, copy)
+Wake phrase: "Boot Temper." Read temper/SKILL.md, or load modules conditionally:
+landing 01/02/03/05/06, dashboard 01/02/03/04/06, copy-only 01/02/05/06,
+motion-only 03/06, audit/retheme all, RTL add 02/05. Module 06 always last.
+Never deliver without the Self-Audit Gate.
+```
+
+Any agent that accepts Markdown system prompts or skills works the same way.
 
 ## Then what
 
