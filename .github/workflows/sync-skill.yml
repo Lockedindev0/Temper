@@ -1,0 +1,29 @@
+name: Sync SKILL.md
+
+on:
+  push:
+    paths:
+      - "modules/**"
+      - "scripts/**"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile SKILL.md from modules/
+        run: node scripts/build-skill.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet SKILL.md; then
+            echo "SKILL.md already in sync."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add SKILL.md
+            git commit -m "Sync SKILL.md from modules/"
+            git push
+          fi
