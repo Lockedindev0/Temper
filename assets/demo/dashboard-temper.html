@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dispatch — Courier Cooperative</title>
+<style>
+:root{--paper:#F7F5F0;--ink:#1C1917;--accent:#B45309;--muted:#6B6259;--line:rgba(28,25,23,.14);--ease:cubic-bezier(0.22,1,0.36,1)}
+*{margin:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",Inter,Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:26px 48px;border-bottom:1px solid var(--line)}
+h1{font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:640}
+.demo{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:1px dashed var(--accent);color:var(--accent);padding:5px 10px;border-radius:4px}
+main{display:grid;grid-template-columns:360px 1fr;gap:48px;padding:40px 48px;max-width:1440px;margin:0 auto}
+h2{font-size:15px;font-family:"IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+form label{display:block;font-size:14px;font-weight:600;margin:18px 0 7px}
+form input,form select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:16px;min-height:48px}
+form input:focus,form select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.add{margin-top:26px;width:100%;background:var(--ink);color:#fff;border:none;padding:16px;border-radius:6px;font-size:16px;font-weight:650;cursor:pointer;min-height:52px;transition:transform .16s var(--ease)}
+.add:hover{transform:translateY(-1px)}.add:active{transform:scale(.98)}
+.filters{display:flex;gap:8px;margin-bottom:8px}
+.filters button{border:1px solid var(--line);background:transparent;padding:10px 18px;border-radius:999px;font-size:15px;cursor:pointer;min-height:44px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.count{color:var(--muted);font-size:14px;margin:14px 0 6px}
+.row{display:grid;grid-template-columns:86px 1fr auto auto;gap:20px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line)}
+.id{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--muted)}
+.route{font-size:17px}.route small{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+.status{font-size:13px;font-weight:700;padding:5px 11px;border-radius:4px}
+.queued{background:#FEF3C7;color:#92400E}.picked{background:#E0E7FF;color:#3730A3}.delivered{background:#D1FAE5;color:#065F46}
+.mark{border:1.5px solid var(--ink);background:transparent;padding:11px 18px;border-radius:6px;font-weight:650;cursor:pointer;min-height:44px}
+.mark:disabled{opacity:.35;cursor:not-allowed}
+.empty{border:1px dashed var(--line);padding:36px;text-align:left;color:var(--muted);line-height:1.6}
+.toast{margin-top:18px;background:#ECFDF5;border:1px solid #6EE7B7;padding:14px 18px;border-radius:6px;font-size:15px}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:28px 20px}header{padding:22px 20px}.row{grid-template-columns:1fr auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>Dispatch board</h1><span class="demo">Demo data</span></header>
+<main>
+<section aria-labelledby="add-h"><h2 id="add-h">Add a shipment</h2>
+<form id="addForm">
+<label for="pickup">Pickup address</label><input id="pickup" required autocomplete="street-address" placeholder="14 Rosewood Ave">
+<label for="dropoff">Dropoff address</label><input id="dropoff" required placeholder="220 King St">
+<label for="weight">Weight (kg)</label><input id="weight" type="number" min="0.1" step="0.1" required placeholder="2.4">
+<label for="priority">Priority</label><select id="priority"><option>Normal</option><option>High</option><option>Low</option></select>
+<p id="formError" role="alert" style="color:#B91C1C;font-size:14px;margin-top:14px"></p><button class="add" id="addBtn" type="submit">Add to queue</button>
+</form></section>
+<section aria-labelledby="list-h"><h2 id="list-h">Shipments</h2>
+<div class="filters" role="group" aria-label="Filter by status">
+<button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="queued">Queued</button><button aria-pressed="false" data-f="picked">Picked up</button><button aria-pressed="false" data-f="delivered">Delivered</button>
+</div>
+<p class="count" id="count"></p><div id="list"></div><div id="toast" aria-live="polite"></div>
+</section></main>
+<script>
+let shipments=[
+{id:'S-1042',from:'14 Rosewood Ave',to:'220 King St',kg:2.4,pri:'High',status:'queued'},
+{id:'S-1041',from:'8 Harbor Lane',to:'51 Union Sq',kg:1.1,pri:'Normal',status:'picked'},
+{id:'S-1040',from:'300 Fifth Ave',to:'17 Canal St',kg:4.0,pri:'Normal',status:'delivered'},
+{id:'S-1039',from:'22 Elm Court',to:'9 Battery Pl',kg:0.8,pri:'Low',status:'queued'}];
+let filter='all';const label={queued:'Queued',picked:'Picked up',delivered:'Delivered'};
+function render(){
+ const rows=shipments.filter(s=>filter==='all'||s.status===filter);
+ document.getElementById('count').textContent=rows.length+' of '+shipments.length+' shipments';
+ document.getElementById('list').innerHTML=rows.length?rows.map(s=>
+  `<div class="row"><span class="id">${s.id}</span><div class="route">${s.from} → ${s.to}<small>${s.kg} kg · ${s.pri} priority</small></div><span class="status ${s.status}">${label[s.status]}</span><button class="mark" data-id="${s.id}" ${s.status==='delivered'?'disabled':''}>${s.status==='delivered'?'Delivered ✓':'Mark delivered'}</button></div>`).join('')
+ :`<div class="empty"><strong>Nothing here yet.</strong><br>No shipments match this filter. Add one on the left, or pick another status above.</div>`;
+ document.querySelectorAll('.mark').forEach(b=>b.onclick=()=>{const s=shipments.find(x=>x.id===b.dataset.id);s.status='delivered';render();document.getElementById('toast').innerHTML=`<div class="toast">${s.id} marked delivered. The customer gets the confirmation text next.</div>`;});
+}
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
+document.getElementById('addForm').onsubmit=e=>{e.preventDefault();
+ const err=document.getElementById('formError');
+ if(!pickup.value.trim()||!dropoff.value.trim()||!(+weight.value>0)){err.textContent='Check the form: pickup, dropoff, and a weight above 0 are required. Nothing was cleared.';return;}
+ err.textContent='';const btn=document.getElementById('addBtn');btn.disabled=true;btn.textContent='Adding…';
+ setTimeout(()=>{btn.disabled=false;btn.textContent='Add to queue';const id='S-'+(1043+shipments.length-4);shipments.unshift({id,from:pickup.value,to:dropoff.value,kg:+weight.value,pri:priority.value,status:'queued'});e.target.reset();filter='all';render();document.getElementById('toast').innerHTML=`<div class="toast">${id} added to the queue.</div>`;},450);};
+render();
+</script></body></html>

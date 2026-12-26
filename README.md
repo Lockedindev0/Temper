@@ -1,3 +1,5 @@
+[English](README.md) · [فارسی](README.fa.md) · [简体中文](README.zh-CN.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Türkçe](README.tr.md) · [Русский](README.ru.md) · [日本語](README.ja.md)
+
 # Temper
 
 **Taste is a system, not a vibe.**
@@ -8,22 +10,17 @@ Pure Markdown. No CLI, no API keys, no network calls, nothing to install.
 
 ## Before / After (Visual Proof)
 
-Same prompt, same agent, fresh sessions — Raw Agent vs. Temper-booted Agent. Screenshots pending capture from scored eval runs; checklist and exact specs in [`assets/README.md`](assets/README.md). No staged outputs, no retouching.
+Same prompt, same agent — Raw Agent vs. Temper-booted Agent. Captured 2026-12-27 from the scored self-eval run in [`evals/runs/2026-12-27-muse-spark.md`](evals/runs/2026-12-27-muse-spark.md) (agent: Muse Spark, Temper v1.3.0; single-agent self-eval, caveats in the run file). Demo pages live in [`assets/demo/`](assets/demo/); capture specs in [`assets/README.md`](assets/README.md). No retouching beyond cropping.
 
-| Raw Agent | Temper-booted Agent |
+| Raw Agent — Prompt 1, Ledgerline landing | Temper-booted Agent — same prompt |
 |---|---|
-| Landing screenshot pending — `assets/before-landing.png` | Landing screenshot pending — `assets/after-landing.png` |
-| Dashboard screenshot pending — `assets/before-dashboard.png` | Dashboard screenshot pending — `assets/after-dashboard.png` |
+| ![Raw Agent landing](assets/before-landing.png) | ![Temper landing](assets/after-landing.png) |
+| Raw Agent — Prompt 2, courier dashboard | Temper-booted Agent — same prompt |
+| ![Raw Agent dashboard](assets/before-dashboard.png) | ![Temper dashboard](assets/after-dashboard.png) |
 
-Motion demo pending — `assets/motion-demo.gif` (one signature moment, 6–10s).
+Motion demo — the Temper landing reveal, one signature moment:
 
-<!-- Uncomment as captures land:
-![Raw Agent landing](assets/before-landing.png)
-![Temper landing](assets/after-landing.png)
-![Raw Agent dashboard](assets/before-dashboard.png)
-![Temper dashboard](assets/after-dashboard.png)
 ![Temper motion demo](assets/motion-demo.gif)
--->
 
 Benchmark protocol, rubric, and results: [`evals/README.md`](evals/README.md) · [`evals/rubric.md`](evals/rubric.md) · [`evals/results.md`](evals/results.md).
 
@@ -136,7 +133,7 @@ Routing keeps typical loads far below the master: copy-only ≈ 11,700, landing 
 
 ```
 temper/
-├── README.md          ← you are here
+├── README.md          ← you are here (translations: README.fa.md · README.zh-CN.md · README.ar.md · README.es.md · README.tr.md · README.ru.md · README.ja.md)
 ├── QUICKSTART.md      ← zero to "Boot Temper." in under 30 seconds
 ├── SKILL.md           ← single-file master skill (all 4 layers, paste-ready)
 ├── modules/
@@ -153,9 +150,13 @@ temper/
 │   ├── README.md      ← A/B benchmark protocol
 │   ├── prompts.md     ← 5 benchmark prompts with pass/fail criteria
 │   ├── rubric.md      ← 5-point scoring rubric + LLM-as-a-Judge prompt
-│   └── results.md     ← Raw vs Temper results table (real run data)
+│   ├── results.md     ← Raw vs Temper results table (real run data)
+│   └── runs/          ← archived eval run outputs
 ├── assets/
-│   └── README.md      ← visual-proof capture checklist
+│   ├── README.md      ← visual-proof capture checklist
+│   ├── before-landing.png · after-landing.png · before-dashboard.png · after-dashboard.png
+│   ├── motion-demo.gif
+│   └── demo/          ← raw vs Temper demo pages behind the screenshots
 ├── scripts/
 │   └── build-skill.mjs ← compiles SKILL.md from modules/ (Node built-ins only)
 ├── .cursor/rules/

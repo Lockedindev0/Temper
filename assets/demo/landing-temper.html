@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Ledgerline — books for coffee roasters</title>
+<style>
+:root{--paper:#FAF7F2;--ink:#1C1917;--accent:#E4572E;--muted:#6B6259;--line:rgba(28,25,23,.14);--ease:cubic-bezier(0.22,1,0.36,1)}
+*{margin:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",Inter,Arial,sans-serif}
+nav{display:flex;justify-content:space-between;align-items:baseline;padding:28px 64px;border-bottom:1px solid var(--line)}
+.logo{font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:700}
+.logo span{color:var(--accent)}
+.links a{color:var(--ink);text-decoration:none;margin-left:36px;font-size:15px}
+.links a.cta{border:1.5px solid var(--ink);padding:9px 18px;border-radius:6px;font-weight:600}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:64px;padding:88px 64px 72px;max-width:1440px;margin:0 auto}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:28px}
+h1{font-family:Fraunces,Georgia,serif;font-size:82px;line-height:1.02;font-weight:640;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--accent)}
+.sub{font-size:20px;line-height:1.6;color:var(--muted);max-width:56ch;margin:32px 0 40px}
+.actions{display:flex;align-items:center;gap:28px}
+.btn{background:var(--accent);color:#fff;text-decoration:none;font-weight:650;font-size:17px;padding:17px 30px;border-radius:6px;transition:transform .18s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.price{font-family:"IBM Plex Mono",monospace;font-size:15px}
+.price b{font-size:22px}
+.ledger{border:1px solid var(--line);background:#fff;padding:30px 32px;align-self:start;margin-top:64px;box-shadow:8px 8px 0 rgba(28,25,23,.06)}
+.ledger h4{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.row:last-child{border-bottom:none;font-weight:700}
+.row .tag{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent)}
+.sections{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);max-width:1440px;margin:0 auto}
+.sec{padding:44px 64px 56px;border-right:1px solid var(--line)}
+.sec:last-child{border-right:none}
+.sec .num{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:13px;margin-bottom:16px}
+.sec h3{font-family:Fraunces,Georgia,serif;font-size:27px;margin-bottom:12px}
+.sec p{color:var(--muted);line-height:1.65;font-size:16px}
+.reveal{opacity:0;transform:translateY(26px);animation:rise .7s var(--ease) forwards}
+.d1{animation-delay:.05s}.d2{animation-delay:.17s}.d3{animation-delay:.29s}.d4{animation-delay:.41s}.d5{animation-delay:.55s}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}}
+</style></head><body>
+<nav><div class="logo">Ledgerline<span>.</span></div><div class="links"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a class="cta" href="#signup">Start reconciling</a></div></nav>
+<section class="hero">
+<div>
+<div class="eyebrow reveal d1">Bookkeeping for independent coffee roasters</div>
+<h1 class="reveal d2">Green coffee in.<br>Roast batches out.<br><em>Books closed by Friday.</em></h1>
+<p class="sub reveal d3">Ledgerline reconciles green-coffee purchases, roast batches, and wholesale invoices in one ledger — so the books stop living in a spreadsheet you open at midnight.</p>
+<div class="actions reveal d4"><a class="btn" href="#signup">Start reconciling</a><div class="price"><b>$49</b>/month · cancel anytime</div></div>
+</div>
+<aside class="ledger reveal d5">
+<h4>This week, reconciled</h4>
+<div class="row"><span>Huila, 12 bags green</span><span class="tag">PURCHASE</span></div>
+<div class="row"><span>Batch #214 · 38 kg roasted</span><span class="tag">ROAST</span></div>
+<div class="row"><span>Invoice 1042 · Café Mina</span><span class="tag">WHOLESALE</span></div>
+<div class="row"><span>Unmatched items</span><span>0</span></div>
+</aside>
+</section>
+<section class="sections">
+<div class="sec"><div class="num">01</div><h3>Every bag accounted for</h3><p>Log a green-coffee purchase once. Ledgerline tracks it through storage, shrinkage, and the roast log — no second spreadsheet.</p></div>
+<div class="sec"><div class="num">02</div><h3>Batches meet invoices</h3><p>When a wholesale invoice goes out, the batch behind it is already attached. Margin per roast, visible before you quote the next one.</p></div>
+<div class="sec"><div class="num">03</div><h3>Friday close, not midnight</h3><p>Unmatched items surface during the week, one at a time. Month-end becomes a review, not an excavation.</p></div>
+</section>
+<script>
+// Capture hook: ?t=<seconds> freezes the reveal at that moment (for GIF frames).
+const t=parseFloat(new URLSearchParams(location.search).get('t'));
+if(!isNaN(t))document.querySelectorAll('.reveal').forEach(el=>{
+  const d=parseFloat(getComputedStyle(el).animationDelay)||0;
+  el.style.animationDelay=(d-t)+'s';el.style.animationPlayState='paused';});
+</script></body></html>
