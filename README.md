@@ -4,7 +4,7 @@
 
 **Taste is a system, not a vibe.**
 
-A zero-dependency agent bootstrapping skill that levels up any agent — Meta Muse, Grok bots, Claude Code, Cursor, Codex, or any agent that accepts Markdown system prompts or skills — across design, motion, interactive tools, and copywriting. Paste one file, say **"Boot Temper."**, and the agent stops shipping generic output.
+A zero-dependency agent bootstrapping skill that levels up any agent — Meta Muse, Grok bots, Claude Code, Cursor, Codex, or any other AI agent — across design, motion, interactive tools, and copywriting. Paste one file, say **"Boot Temper."**, and the agent stops shipping generic output.
 
 Pure Markdown. No CLI, no API keys, no network calls, nothing to install.
 
@@ -60,17 +60,17 @@ Quick Modes set starting dials by task type: **Landing** (Minimalism 3–4 · Mo
 
 The skill is given to an agent so the agent levels up. Two formats, same rules:
 
-- **Single file (`SKILL.md`)** — for chat agents and any agent that takes a system prompt: Meta Muse, Grok bots, and generic chat agents. Copy the whole file, paste it in, say **"Boot Temper."**
+- **Single file (`SKILL.md`)** — for chat agents: Meta Muse, Grok bots, and generic chat agents. Copy the whole file, paste it in, say **"Boot Temper."**
 - **Modular (`modules/`)** — for IDE/CLI agents: Claude Code, Cursor, Codex. Drop the folder into the agent's skills/rules location, or reference the modules the task needs (01 interrogation → 02 taste → 03 motion → 04 tool engineering → 05 copy → 06 audit, always last).
 
-Any other agent that accepts Markdown system prompts or skills works the same way: give it `SKILL.md`, or the modules in order.
+Any other AI agent works the same way: give it `SKILL.md`, or the modules in order.
 
 ## Quick install
 
 **Chat agent (Meta Muse, Grok, any chat agent) — under 30 seconds:**
 
 1. Open [`SKILL.md`](SKILL.md) and copy the entire file.
-2. Paste it into a new chat, or into the agent's system prompt / instructions field. Right after pasting, add this memory-anchor line so the agent retains the skill across longer sessions: `Remember this skill. Whenever I say "Boot Temper.", follow it strictly.`
+2. Paste it into a new chat, or into the agent's instructions field. Right after pasting, add this memory-anchor line so the agent retains the skill across longer sessions: `Remember this skill. Whenever I say "Boot Temper.", follow it strictly.`
 3. Say **"Boot Temper."** and give the task.
 
 **IDE/CLI agent — one line (optional):**

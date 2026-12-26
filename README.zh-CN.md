@@ -4,7 +4,7 @@
 
 **Taste is a system, not a vibe.**（品味是一套系统，而不是一种感觉。）
 
-一个零依赖的智能体启动技能，能全面提升任何智能体的能力——Meta Muse、Grok bots、Claude Code、Cursor、Codex，或任何接受 Markdown 系统提示词或技能的智能体——涵盖设计、动效、交互工具和文案写作。粘贴一个文件，说一句 **"Boot Temper."**，智能体就不再交付千篇一律的产出。
+一个零依赖的智能体启动技能，能全面提升任何智能体的能力——Meta Muse、Grok bots、Claude Code、Cursor、Codex，或任何其他 AI 智能体——涵盖设计、动效、交互工具和文案写作。粘贴一个文件，说一句 **"Boot Temper."**，智能体就不再交付千篇一律的产出。
 
 纯 Markdown。没有 CLI，没有 API 密钥，没有网络请求，无需安装任何东西。
 
@@ -63,7 +63,7 @@ Temper 是完整且双格式的：一个单文件主技能（`SKILL.md`）供聊
 - **单文件（`SKILL.md`）** — 适用于聊天智能体和任何接受系统提示词的智能体：Meta Muse、Grok bots 以及通用聊天智能体。复制整个文件，粘贴进去，说一句 **"Boot Temper."**
 - **模块化（`modules/`）** — 适用于 IDE/CLI 智能体：Claude Code、Cursor、Codex。把文件夹放入智能体的技能/规则位置，或引用任务所需的模块（01 追问 → 02 品味 → 03 动效 → 04 工具工程 → 05 文案 → 06 审查，永远最后）。
 
-任何其他接受 Markdown 系统提示词或技能的智能体都以同样方式工作：把 `SKILL.md` 交给它，或按顺序给出各模块。
+任何其他 AI 智能体都以同样方式工作：把 `SKILL.md` 交给它，或按顺序给出各模块。
 
 ## 快速安装
 

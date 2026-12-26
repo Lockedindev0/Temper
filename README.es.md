@@ -4,7 +4,7 @@
 
 **Taste is a system, not a vibe.** (El gusto es un sistema, no una vibra.)
 
-Una skill de arranque para agentes, sin dependencias, que lleva a cualquier agente a otro nivel — Meta Muse, Grok bots, Claude Code, Cursor, Codex, o cualquier agente que acepte prompts de sistema o skills en Markdown — en diseño, movimiento, herramientas interactivas y redacción. Pega un solo archivo, di **"Boot Temper."** y el agente deja de entregar resultados genéricos.
+Una skill de arranque para agentes, sin dependencias, que lleva a cualquier agente a otro nivel — Meta Muse, Grok bots, Claude Code, Cursor, Codex, o cualquier otro agente de IA — en diseño, movimiento, herramientas interactivas y redacción. Pega un solo archivo, di **"Boot Temper."** y el agente deja de entregar resultados genéricos.
 
 Markdown puro. Sin CLI, sin claves de API, sin llamadas de red, nada que instalar.
 
@@ -63,7 +63,7 @@ La skill se le entrega a un agente para que el agente suba de nivel. Dos formato
 - **Archivo único (`SKILL.md`)** — para agentes de chat y cualquier agente que acepte un prompt de sistema: Meta Muse, Grok bots y agentes de chat genéricos. Copia el archivo completo, pégalo y di **"Boot Temper."**
 - **Modular (`modules/`)** — para agentes de IDE/CLI: Claude Code, Cursor, Codex. Coloca la carpeta en la ubicación de skills/reglas del agente, o referencia los módulos que la tarea necesite (01 interrogación → 02 gusto → 03 movimiento → 04 ingeniería de herramientas → 05 redacción → 06 auditoría, siempre al final).
 
-Cualquier otro agente que acepte prompts de sistema o skills en Markdown funciona igual: dale `SKILL.md`, o los módulos en orden.
+Cualquier otro agente de IA funciona igual: dale `SKILL.md`, o los módulos en orden.
 
 ## Instalación rápida
 

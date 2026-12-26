@@ -5,7 +5,7 @@ Zero to **"Boot Temper."** in under 30 seconds. Pick your agent.
 ## Chat agent (Meta Muse, Grok bots, any chat agent)
 
 1. Open [`SKILL.md`](SKILL.md). Copy the entire file.
-2. Paste it into a new chat, or into the agent's system prompt / instructions field. Right after pasting, add this memory-anchor line so the agent retains the skill across longer sessions: `Remember this skill. Whenever I say "Boot Temper.", follow it strictly.`
+2. Paste it into a new chat, or into the agent's instructions field. Right after pasting, add this memory-anchor line so the agent retains the skill across longer sessions: `Remember this skill. Whenever I say "Boot Temper.", follow it strictly.`
 3. Say: **Boot Temper.**
 4. Give the task: "Build a landing page for…" / "Design a dashboard that…" / "Write the copy for…"
 
@@ -54,7 +54,7 @@ motion-only 03/06, audit/retheme all, RTL add 02/05. Module 06 always last.
 Never deliver without the Self-Audit Gate.
 ```
 
-Any agent that accepts Markdown system prompts or skills works the same way.
+Any AI agent works the same way.
 
 ## Then what
 

@@ -4,7 +4,7 @@
 
 **Taste is a system, not a vibe.** (Zevk bir sistemdir, bir his değil.)
 
-Hiçbir bağımlılığı olmayan bir agent başlatma becerisi; tasarım, hareket, etkileşimli araçlar ve metin yazarlığı alanlarında her agent'ı bir üst seviyeye taşır — Meta Muse, Grok bots, Claude Code, Cursor, Codex ya da Markdown sistem istemi veya becerisi kabul eden herhangi bir agent. Tek bir dosyayı yapıştırın, **"Boot Temper."** deyin; agent sıradan, klişe çıktılar teslim etmeyi bıraksın.
+Hiçbir bağımlılığı olmayan bir agent başlatma becerisi; tasarım, hareket, etkileşimli araçlar ve metin yazarlığı alanlarında her agent'ı bir üst seviyeye taşır — Meta Muse, Grok bots, Claude Code, Cursor, Codex ya da başka herhangi bir yapay zekâ agent'ı. Tek bir dosyayı yapıştırın, **"Boot Temper."** deyin; agent sıradan, klişe çıktılar teslim etmeyi bıraksın.
 
 Saf Markdown. CLI yok, API anahtarı yok, ağ çağrısı yok, kurulacak bir şey yok.
 
@@ -63,7 +63,7 @@ Beceri, agent'ın seviyesini yükseltmesi için agent'a verilir. İki format, ay
 - **Tek dosya (`SKILL.md`)** — sohbet agent'ları ve sistem istemi alan her agent için: Meta Muse, Grok bots ve genel sohbet agent'ları. Dosyanın tamamını kopyalayın, yapıştırın, **"Boot Temper."** deyin.
 - **Modüler (`modules/`)** — IDE/CLI agent'ları için: Claude Code, Cursor, Codex. Klasörü agent'ın beceri/kural konumuna bırakın ya da görevin gerektirdiği modüllere başvurun (01 sorgulama → 02 zevk → 03 hareket → 04 araç mühendisliği → 05 metin → 06 denetim, her zaman en son).
 
-Markdown sistem istemi veya becerisi kabul eden başka her agent da aynı şekilde çalışır: ona `SKILL.md` dosyasını ya da modülleri sırasıyla verin.
+Başka her yapay zekâ agent'ı da aynı şekilde çalışır: ona `SKILL.md` dosyasını ya da modülleri sırasıyla verin.
 
 ## Hızlı kurulum
 
