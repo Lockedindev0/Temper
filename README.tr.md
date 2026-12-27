@@ -8,6 +8,24 @@ Hiçbir bağımlılığı olmayan bir agent başlatma becerisi; tasarım, hareke
 
 Saf Markdown. CLI yok, API anahtarı yok, ağ çağrısı yok, kurulacak bir şey yok.
 
+## Hızlı kurulum
+
+```bash
+npx skills add Lockedindev0/Temper
+```
+
+[`skills/`](skills/) altındaki 7 standart Agent Skill kurulur. Elle mi? `skills/*` klasörünü agent'ınızın beceri klasörüne kopyalayın (örn. `~/.claude/skills/`). Sohbet agent'ı mı? Tek dosya [`SKILL.md`](SKILL.md) yapıştırın ve **"Boot Temper."** deyin.
+
+## Neden Temper?
+
+- **Yasak listesi değil, eksiksiz 4 katmanlı sistem** — Taste Dials ile sorgulama, pozitif sanat yönü, hareket ve araç mühendisliği, zorunlu denetim.
+- **Teslimden önce zorunlu öz denetim kapısı** — geçilmesi ve düzeltilmesi gereken sessiz 5 noktalı kontrol, 5 satırlık dürüst teslim notu.
+- **Gerçek RTL ve Farsça desteği** — zorunlu CSS/Tailwind logical properties ve Farsça tipografi kuralları.
+- **Çok format, tek kaynak** — 7 modüler beceri, sohbet için tek dosya, Cursor kuralı; hepsi `modules/` klasöründen üretilir.
+- **Dürüst kanıt** — aşağıda önce/sonra ve puanlı eval'ler, sınırlamalar [`evals/LIMITATIONS.md`](evals/LIMITATIONS.md) içinde.
+
+Geri bildirim: [Issues](https://github.com/Lockedindev0/Temper/issues) · [Discussions](https://github.com/Lockedindev0/Temper/discussions)
+
 ## Önce / Sonra (Görsel Kanıt)
 
 Aynı istem, aynı agent — Ham Agent ile Temper ile başlatılmış Agent karşı karşıya. Görüntüler 2026-12-27 tarihinde, [`evals/runs/2026-12-27-muse-spark.md`](evals/runs/2026-12-27-muse-spark.md) dosyasındaki puanlanmış öz-değerlendirme çalışmasından alınmıştır (agent: Muse Spark, Temper v1.3.0; tek agent'lı bir öz-değerlendirmedir, sınırlamaları çalışma dosyasında belirtilmiştir). Demo sayfaları [`assets/demo/`](assets/demo/) altında, yakalama özellikleri [`assets/README.md`](assets/README.md) içindedir. Kırpma dışında hiçbir rötuş yapılmamıştır.

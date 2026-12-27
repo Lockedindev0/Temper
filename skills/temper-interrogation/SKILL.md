@@ -3,7 +3,7 @@ name: temper-interrogation
 description: "Locks the brief, Taste Dials (Minimalism, Motion Intensity, Visual Boldness 1-5), Quick Modes, and reference grammar before any design, build, or copy work. Use at the start of every Temper task, or when scope, audience, or direction is unclear."
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 <!-- Generated from modules/ by scripts/build-skill.mjs — edit modules/, not this file. -->

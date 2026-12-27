@@ -3,7 +3,7 @@ name: temper-ui-taste
 description: "Sets art direction and bans generic UI slop: hard bans with stated-deviation exceptions, positive craft moves, type/color/grid, RTL and Persian typography, CSS logical properties. Use when designing or redesigning any interface, landing page, dashboard, or RTL surface."
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 <!-- Generated from modules/ by scripts/build-skill.mjs — edit modules/, not this file. -->

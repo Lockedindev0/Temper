@@ -8,6 +8,24 @@ Una skill de arranque para agentes, sin dependencias, que lleva a cualquier agen
 
 Markdown puro. Sin CLI, sin claves de API, sin llamadas de red, nada que instalar.
 
+## Instalación rápida
+
+```bash
+npx skills add Lockedindev0/Temper
+```
+
+Instala las 7 Agent Skills estándar de [`skills/`](skills/). ¿Manual? Copia `skills/*` a la carpeta de skills de tu agente (p. ej. `~/.claude/skills/`). ¿Agente de chat? Pega el archivo único [`SKILL.md`](SKILL.md) y di **"Boot Temper."**
+
+## ¿Por qué Temper?
+
+- **Un sistema completo de 4 capas, no una lista de prohibiciones** — interrogación con Taste Dials, dirección de arte positiva, movimiento e ingeniería de herramientas y auditoría obligatoria.
+- **Puerta de autoauditoría antes de entregar** — inspección silenciosa de 5 puntos que hay que superar y corregir, con nota de entrega honesta de 5 líneas.
+- **Soporte real de RTL y persa** — propiedades lógicas CSS/Tailwind obligatorias y reglas tipográficas persas.
+- **Multiformato, una sola fuente** — 7 skills modulares, archivo único para chat, regla de Cursor; todo generado desde `modules/`.
+- **Evidencia honesta** — antes/después y evals puntuados abajo, limitaciones en [`evals/LIMITATIONS.md`](evals/LIMITATIONS.md).
+
+Comentarios: [Issues](https://github.com/Lockedindev0/Temper/issues) · [Discussions](https://github.com/Lockedindev0/Temper/discussions)
+
 ## Antes / Después (prueba visual)
 
 Mismo prompt, mismo agente: agente sin tratar frente a agente con Temper activado. Capturado el 2026-12-27 a partir de la ejecución de autoevaluación puntuada en [`evals/runs/2026-12-27-muse-spark.md`](evals/runs/2026-12-27-muse-spark.md) (agente: Muse Spark, Temper v1.3.0; autoevaluación de un solo agente, advertencias en el archivo de la ejecución). Las páginas de demostración están en [`assets/demo/`](assets/demo/); las especificaciones de captura, en [`assets/README.md`](assets/README.md). Sin retoques más allá del recorte.

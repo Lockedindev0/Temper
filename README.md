@@ -8,9 +8,25 @@ A zero-dependency agent bootstrapping skill that levels up any agent — Meta Mu
 
 Pure Markdown. No CLI, no API keys, no network calls, nothing to install.
 
+## Quick install
+
+```bash
+npx skills add Lockedindev0/Temper
+```
+
+That installs the 7 standard Agent Skills under [`skills/`](skills/) for IDE/CLI agents. Prefer manual? Copy `skills/*` into your agent's skills folder (e.g. `~/.claude/skills/`). Chat agent? Paste the single-file [`SKILL.md`](SKILL.md) and say **"Boot Temper."**
+
+## Why Temper?
+
+- **A complete 4-layer system, not a ban list** — interrogation with Taste Dials, positive art direction, motion + tool engineering, and a mandatory audit, in that order.
+- **Self-Audit Gate before delivery** — a silent 5-point pass/fail inspection the agent must pass and fix against, ending in an honest 5-line delivery note. Never skipped.
+- **Real RTL and Persian support** — logical CSS/Tailwind properties enforced, Persian typography rules (display/body pairing, line-height, digit system), not an afterthought.
+- **Multi-format, one source of truth** — 7 modular Agent Skills for routed loading, a single-file master for chat agents, a Cursor rule; all generated from `modules/` so they cannot drift apart.
+- **Honest evidence** — before/after captures and scored evals below, with limitations stated plainly in [`evals/LIMITATIONS.md`](evals/LIMITATIONS.md).
+
 ## Before / After (Visual Proof)
 
-Same prompt, same agent — Raw Agent vs. Temper-booted Agent. Captured 2026-12-27 from the scored self-eval run in [`evals/runs/2026-12-27-muse-spark.md`](evals/runs/2026-12-27-muse-spark.md) (agent: Muse Spark, Temper v1.3.0; single-agent self-eval, caveats in the run file). Demo pages live in [`assets/demo/`](assets/demo/); capture specs in [`assets/README.md`](assets/README.md). No retouching beyond cropping.
+Same prompt, same agent, no retouching — Raw Agent vs. Temper-booted Agent. Look at the hierarchy, the copy, and whether the dashboard actually works: that gap is the whole point of Temper. Captured 2026-12-27 from the scored self-eval run in [`evals/runs/2026-12-27-muse-spark.md`](evals/runs/2026-12-27-muse-spark.md) (agent: Muse Spark, Temper v1.3.0; single-agent self-eval, caveats in the run file). Demo pages live in [`assets/demo/`](assets/demo/); capture specs in [`assets/README.md`](assets/README.md). No retouching beyond cropping.
 
 | Raw Agent — Prompt 1, Ledgerline landing | Temper-booted Agent — same prompt |
 |---|---|
@@ -214,6 +230,10 @@ temper/
 ├── CONTRIBUTING.md
 └── LICENSE            ← MIT
 ```
+
+## Feedback
+
+Found a failure mode, a slop pattern Temper missed, or a better rule? Open an [Issue](https://github.com/Lockedindev0/Temper/issues) or start a [Discussion](https://github.com/Lockedindev0/Temper/discussions). Independent eval runs are especially welcome — see [`evals/METHOD.md`](evals/METHOD.md) and send results by PR. Contribution rules: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## License
 

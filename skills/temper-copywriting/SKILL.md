@@ -3,7 +3,7 @@ name: temper-copywriting
 description: "Writes human, concrete copy and bans cliches: headlines, CTAs, microcopy, error messages, multilingual and Persian/RTL copy. Use for landing copy, product copy, marketing text, or rewriting generic AI-sounding text into plain human words."
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 <!-- Generated from modules/ by scripts/build-skill.mjs — edit modules/, not this file. -->

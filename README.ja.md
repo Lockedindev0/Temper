@@ -8,6 +8,24 @@
 
 純粋な Markdown。CLI も、API キーも、ネットワーク呼び出しもなく、インストールするものは何もありません。
 
+## クイックインストール
+
+```bash
+npx skills add Lockedindev0/Temper
+```
+
+[`skills/`](skills/) の標準 Agent Skills 7つをインストールします。手動の場合は `skills/*` をエージェントのスキルフォルダ（例：`~/.claude/skills/`）にコピーしてください。チャットエージェントは単一ファイル [`SKILL.md`](SKILL.md) を貼り付け、**"Boot Temper."** と言ってください。
+
+## なぜ Temper か
+
+- **禁止リストではなく完全な4層システム** — Taste Dials によるヒアリング、正のアートディレクション、モーションとツール工学、必須監査。
+- **納品前の必須セルフ監査ゲート** — 合格と修正が必要な静かな5点チェックと、正直な5行の納品ノート。
+- **本物の RTL・ペルシア語対応** — CSS/Tailwind 論理プロパティの強制とペルシア語タイポグラフィ規則。
+- **マルチフォーマット、単一ソース** — 7つのモジュール型スキル、チャット用単一ファイル、Cursor ルール。すべて `modules/` から生成。
+- **正直な証拠** — 以下のビフォーアフターとスコア付き eval、制限事項は [`evals/LIMITATIONS.md`](evals/LIMITATIONS.md)。
+
+フィードバック：[Issues](https://github.com/Lockedindev0/Temper/issues) · [Discussions](https://github.com/Lockedindev0/Temper/discussions)
+
 ## ビフォー / アフター（視覚的な証拠）
 
 同じプロンプト、同じエージェント——素のエージェント vs. Temper を起動したエージェント。2026-12-27 に、[`evals/runs/2026-12-27-muse-spark.md`](evals/runs/2026-12-27-muse-spark.md) のスコア付き自己評価ランから撮影（エージェント：Muse Spark、Temper v1.3.0；単一エージェントによる自己評価、注意点はランファイルに記載）。デモページは [`assets/demo/`](assets/demo/) に、撮影仕様は [`assets/README.md`](assets/README.md) にあります。トリミング以外のレタッチは一切していません。

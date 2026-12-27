@@ -3,7 +3,7 @@ name: temper-app-states
 description: "Builds complete interactive tools: empty/loading/error/success states, keyboard accessibility, responsive checks, zero dead buttons, honest labeled demo data, RTL logical properties. Use for dashboards, apps, tools, forms, and any stateful interface."
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 <!-- Generated from modules/ by scripts/build-skill.mjs — edit modules/, not this file. -->

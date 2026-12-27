@@ -3,7 +3,7 @@ name: temper-motion
 description: "Physics-based motion craft: named easing, springs, duration bands, stagger, GPU-composited transform/opacity only, mandatory prefers-reduced-motion. Use when animating interfaces, transitions, reveals, or micro-interactions, or reviewing motion quality and performance."
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 <!-- Generated from modules/ by scripts/build-skill.mjs — edit modules/, not this file. -->

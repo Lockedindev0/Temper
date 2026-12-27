@@ -2,6 +2,13 @@
 
 All notable changes to Temper are listed here. Versions follow semantic versioning: rule changes that alter agent behavior bump the minor version; wording fixes bump the patch version.
 
+## 1.5.0 — 2026-12-27
+
+- Release readiness improvements for public launch.
+- Stronger README: prominent Quick install, "Why Temper?" differentiation, Feedback section; mirrored in all 7 translations.
+- Updated skill descriptions: orchestrator routing and mandatory audit framing.
+- Version bump to 1.5.0.
+
 ## 1.4.0
 
 Standard Agent Skills format. Temper now ships as seven independently loadable skills under `skills/`, generated from the same `modules/` source of truth; no rule was removed or softened.

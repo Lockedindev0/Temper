@@ -8,6 +8,24 @@
 
 纯 Markdown。没有 CLI，没有 API 密钥，没有网络请求，无需安装任何东西。
 
+## 快速安装
+
+```bash
+npx skills add Lockedindev0/Temper
+```
+
+安装 [`skills/`](skills/) 下的 7 个标准 Agent Skills。手动安装：将 `skills/*` 复制到智能体的技能文件夹（如 `~/.claude/skills/`）。聊天智能体：粘贴单文件 [`SKILL.md`](SKILL.md) 并说 **"Boot Temper."**
+
+## 为什么选择 Temper？
+
+- **完整的四层系统，而非禁用清单** — 带 Taste Dials 的需求澄清、正向美术方向、动效与工具工程、强制审计，依次执行。
+- **交付前强制自检** — 静默五点通过/失败检查，必须修复后才能交付，并输出诚实的五行交付说明。
+- **真正的 RTL 与波斯语支持** — 强制 CSS/Tailwind 逻辑属性与波斯语排版规则。
+- **多格式、单一事实源** — 7 个模块化技能、聊天用单文件、Cursor 规则，全部由 `modules/` 生成。
+- **诚实的证据** — 下方前后对比与评分评估，局限性见 [`evals/LIMITATIONS.md`](evals/LIMITATIONS.md)。
+
+反馈：[Issues](https://github.com/Lockedindev0/Temper/issues) · [Discussions](https://github.com/Lockedindev0/Temper/discussions)
+
 ## 前后对比（视觉证据）
 
 相同的提示词，同一个智能体——原始智能体 vs. 已启动 Temper 的智能体。截取于 2026-12-27，来自 [`evals/runs/2026-12-27-muse-spark.md`](evals/runs/2026-12-27-muse-spark.md) 中的评分自评运行（智能体：Muse Spark，Temper v1.3.0；单智能体自评，注意事项见运行文件）。演示页面位于 [`assets/demo/`](assets/demo/)；截图规范见 [`assets/README.md`](assets/README.md)。除裁剪外未做任何修饰。

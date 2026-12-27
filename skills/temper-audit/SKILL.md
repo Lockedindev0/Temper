@@ -1,9 +1,9 @@
 ---
 name: temper-audit
-description: "Mandatory final Self-Audit Gate: silent 5-point pass/fail inspection (anti-slop, typography, motion physics, completeness, human copy), competitor-logo test, delivery note. Use last, before delivering any design, motion, app, or copy work. Never skip."
+description: "Mandatory final Self-Audit Gate — no delivery without it: silent 5-point pass/fail inspection (anti-slop, typography, motion physics, completeness, human copy), competitor-logo test, fix failures, then output the 5-line delivery note. Use last on every Temper task."
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 <!-- Generated from modules/ by scripts/build-skill.mjs — edit modules/, not this file. -->

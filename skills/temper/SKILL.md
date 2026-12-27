@@ -1,9 +1,9 @@
 ---
 name: temper
-description: "Temper orchestrator: craft and anti-slop system routing design, motion, app, and copy work to the temper-* skills, with Taste Dials and a mandatory audit gate. Use when the user says 'Boot Temper.' or asks to design, build, animate, audit/retheme, or write copy where quality matters. DO NOT USE FOR pure backend logic, database migrations, DevOps, API plumbing, or unit tests with no UI, motion, or user-facing copy."
+description: "Temper orchestrator: 4-layer craft pipeline for design, motion, app, and copy work — Taste Dials first, temper-* skills loaded only as needed, mandatory Self-Audit before delivery. Use on 'Boot Temper.' or any design/build/animate/audit/copy task where quality matters. DO NOT USE FOR backend logic, migrations, DevOps, or tests with no UI or copy."
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 <!-- Generated from modules/ by scripts/build-skill.mjs — edit modules/, not this file. -->

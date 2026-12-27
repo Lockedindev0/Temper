@@ -223,7 +223,7 @@ const SUBSKILLS = [
   },
   {
     name: "temper-audit", module: 5, title: "Temper — Mandatory Self-Audit Gate",
-    description: "Mandatory final Self-Audit Gate: silent 5-point pass/fail inspection (anti-slop, typography, motion physics, completeness, human copy), competitor-logo test, delivery note. Use last, before delivering any design, motion, app, or copy work. Never skip.",
+    description: "Mandatory final Self-Audit Gate — no delivery without it: silent 5-point pass/fail inspection (anti-slop, typography, motion physics, completeness, human copy), competitor-logo test, fix failures, then output the 5-line delivery note. Use last on every Temper task.",
     when: "Always loads last, immediately before delivery, after every other temper-* skill. Fix violations before delivering; never apologize for them after.",
     markers: ["5-point inspection", "competitor", "Delivery note", "canonical banned list"],
   },
@@ -233,7 +233,7 @@ const outputs = [{ rel: "SKILL.md", content: out }];
 outputs.push({
   rel: "skills/temper/SKILL.md",
   content: skillFrontmatter("temper",
-    "Temper orchestrator: craft and anti-slop system routing design, motion, app, and copy work to the temper-* skills, with Taste Dials and a mandatory audit gate. Use when the user says 'Boot Temper.' or asks to design, build, animate, audit/retheme, or write copy where quality matters. DO NOT USE FOR pure backend logic, database migrations, DevOps, API plumbing, or unit tests with no UI, motion, or user-facing copy.")
+    "Temper orchestrator: 4-layer craft pipeline for design, motion, app, and copy work — Taste Dials first, temper-* skills loaded only as needed, mandatory Self-Audit before delivery. Use on 'Boot Temper.' or any design/build/animate/audit/copy task where quality matters. DO NOT USE FOR backend logic, migrations, DevOps, or tests with no UI or copy.")
     + "\n\n" + ORCHESTRATOR + "\n",
   markers: ["name: temper", "temper-audit", "Boot Temper.", "DO NOT USE FOR", "Taste Dials"],
 });
