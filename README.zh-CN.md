@@ -22,7 +22,7 @@
 
 ![Temper 动效演示](assets/motion-demo.gif)
 
-基准测试协议、评分标准和结果：[`evals/README.md`](evals/README.md) · [`evals/rubric.md`](evals/rubric.md) · [`evals/results.md`](evals/results.md)。
+基准测试协议、评分标准和结果：[`evals/README.md`](evals/README.md) · [`evals/rubric.md`](evals/rubric.md) · [`evals/results.md`](evals/results.md)。 请谨慎看待分数：目前这只是一次单智能体、非盲测的自我评估——只能指示方向，不能作为证明。完整说明见 [`evals/LIMITATIONS.md`](evals/LIMITATIONS.md)；[`evals/METHOD.md`](evals/METHOD.md) 说明如何做独立、多智能体、盲判的评估。
 
 ## 为什么做这个
 
@@ -113,21 +113,29 @@ Never deliver without the Self-Audit Gate.
 
 | 文件 | ~Tokens |
 |---|---|
-| `SKILL.md`（单文件主技能，包含所有层级） | 17,170 |
+| `SKILL.md`（单文件主技能，包含所有层级） | 17,620 |
 | `modules/01-interrogation-and-dials.md` | 2,650 |
-| `modules/02-ui-taste-and-anti-slop.md` | 3,570 |
+| `modules/02-ui-taste-and-anti-slop.md` | 4,020 |
 | `modules/03-motion-craft.md` | 2,520 |
 | `modules/04-app-and-tool-engineering.md` | 2,840 |
 | `modules/05-human-copywriting.md` | 2,480 |
 | `modules/06-self-audit-gate.md` | 3,020 |
 
-路由让典型加载量远低于主文件：纯文案 ≈ 11,700，落地页 ≈ 14,300，纯动效 ≈ 5,500。`SKILL.md` 由 `scripts/build-skill.mjs` 从 `modules/` 生成；请编辑模块，永远不要编辑主文件。
+路由让典型加载量远低于主文件：纯文案 ≈ 12,170，落地页 ≈ 14,690，纯动效 ≈ 5,540。`SKILL.md` 由 `scripts/build-skill.mjs` 从 `modules/` 生成；请编辑模块，永远不要编辑主文件。
 
 ## 这是什么 / 这不是什么
 
 **这是什么：** 一套精确、命令式的指令，让智能体产出好结果的可能性大幅提升，交付平庸之作则难得多。具体数值、命名的曲线、硬性禁令、必需的工艺动作，以及一道自审关卡——包括大多数技能都会忽略的 RTL/波斯语排版规则。
 
 **这不是什么：** 对质量、病毒式传播或收入的保证。它无法凭空创造你真实的素材、数据或证据——当这些缺失时，它会迫使智能体坦率说明，而不是造假。它不是设计系统，不是组件库，也不能替代你对最终决策的判断。
+
+## 已知局限
+
+- **评估目前还很薄弱。** 单个智能体、自我评估、非盲测、每个提示词只跑一次。分数只能指示方向，不能作为证明——见 [`evals/LIMITATIONS.md`](evals/LIMITATIONS.md)。独立的多智能体结果尚不存在；[`evals/METHOD.md`](evals/METHOD.md) 是产出这类结果的方法。
+- **上下文长度。** 主文件约 17.6k tokens。在长上下文中，智能体可能丢弃或忽略中间的指令（“lost in the middle”），包括自审计门。只加载路由所需的模块并重新锚定（[`USAGE.md`](USAGE.md)）可以缓解，但不能消除。
+- **依赖指令遵循能力。** Temper 是智能体阅读的 Markdown，运行时没有任何机制强制执行。指令遵循弱的智能体，执行效果也弱。
+- **带立场的默认值。** 禁令编码了一种强烈的观点。它们是默认值，带有明示偏离的路径（模块 02 的 Exceptions & Context），不是普世定律。
+- **没有运行时强制或验证。** 自审计是智能体检查自己；它不是外部测试套件、设计评审，也不保证质量、传播或收入。
 
 ## 文件结构
 

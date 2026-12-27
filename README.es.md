@@ -22,7 +22,7 @@ Demostración de movimiento: la revelación de la landing con Temper, un momento
 
 ![Demostración de movimiento de Temper](assets/motion-demo.gif)
 
-Protocolo de benchmark, rúbrica y resultados: [`evals/README.md`](evals/README.md) · [`evals/rubric.md`](evals/rubric.md) · [`evals/results.md`](evals/results.md).
+Protocolo de benchmark, rúbrica y resultados: [`evals/README.md`](evals/README.md) · [`evals/rubric.md`](evals/rubric.md) · [`evals/results.md`](evals/results.md). Lee las puntuaciones con cuidado: hasta ahora es una autoevaluación de un solo agente, sin cegamiento — orientativa, no una prueba. Las limitaciones completas están en [`evals/LIMITATIONS.md`](evals/LIMITATIONS.md), y [`evals/METHOD.md`](evals/METHOD.md) describe cómo ejecutar una evaluación independiente, multiagente y con juez ciego.
 
 ## Por qué existe
 
@@ -113,21 +113,29 @@ Tokens aproximados, medidos como caracteres ÷ 4 en los archivos publicados. Los
 
 | Archivo | ~Tokens |
 |---|---|
-| `SKILL.md` (archivo maestro único, todas las capas) | 17,170 |
+| `SKILL.md` (archivo maestro único, todas las capas) | 17,620 |
 | `modules/01-interrogation-and-dials.md` | 2,650 |
-| `modules/02-ui-taste-and-anti-slop.md` | 3,570 |
+| `modules/02-ui-taste-and-anti-slop.md` | 4,020 |
 | `modules/03-motion-craft.md` | 2,520 |
 | `modules/04-app-and-tool-engineering.md` | 2,840 |
 | `modules/05-human-copywriting.md` | 2,480 |
 | `modules/06-self-audit-gate.md` | 3,020 |
 
-El enrutamiento mantiene las cargas típicas muy por debajo del maestro: solo texto ≈ 11,700, landing ≈ 14,300, solo movimiento ≈ 5,500. `SKILL.md` se genera a partir de `modules/` mediante `scripts/build-skill.mjs`; edita los módulos, nunca el maestro.
+El enrutamiento mantiene las cargas típicas muy por debajo del maestro: solo texto ≈ 12,170, landing ≈ 14,690, solo movimiento ≈ 5,540. `SKILL.md` se genera a partir de `modules/` mediante `scripts/build-skill.mjs`; edita los módulos, nunca el maestro.
 
 ## Qué es esto / qué no es
 
 **Esto es:** un conjunto de instrucciones precisas e imperativas que hace mucho más probable un buen resultado y mucho más difícil que un agente entregue algo genérico. Valores concretos, curvas con nombre, prohibiciones duras, movimientos de oficio obligatorios y una puerta de autoauditoría, incluidas reglas de tipografía RTL/persa que la mayoría de las skills ignoran.
 
 **Esto no es:** una garantía de calidad, viralidad o ingresos. No puede inventar tus activos, datos o pruebas reales: donde falten, obliga al agente a decirlo claramente en lugar de fingirlos. No es un sistema de diseño, ni una biblioteca de componentes, ni un sustituto de tu propio criterio en la decisión final.
+
+## Limitaciones conocidas
+
+- **La evaluación aún es escasa.** Un agente, autoevaluación, sin cegamiento, una ejecución por prompt. Las puntuaciones son orientativas, no una prueba — ver [`evals/LIMITATIONS.md`](evals/LIMITATIONS.md). Todavía no existen resultados independientes multiagente; [`evals/METHOD.md`](evals/METHOD.md) es la forma de producirlos.
+- **Longitud del contexto.** El archivo maestro tiene ~17.6k tokens. En contextos largos, un agente puede descartar o ignorar las instrucciones del medio («lost in the middle»), incluida la puerta de autoauditoría. Cargar solo los módulos enrutados y reanclar ([`USAGE.md`](USAGE.md)) lo mitiga, no lo elimina.
+- **Dependencia del seguimiento de instrucciones.** Temper es Markdown que un agente lee; nada en tiempo de ejecución lo impone. Un agente con seguimiento débil lo ejecutará débilmente.
+- **Valores por defecto con opinión.** Las prohibiciones codifican un punto de vista fuerte. Son valores por defecto con una vía de desviación declarada (módulo 02, Exceptions & Context), no una ley universal.
+- **Sin imposición ni verificación en tiempo de ejecución.** La autoauditoría es el agente revisándose a sí mismo; no es una suite de tests externa, una revisión de diseño ni una garantía de calidad, viralidad o ingresos.
 
 ## Estructura de archivos
 

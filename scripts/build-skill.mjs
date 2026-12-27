@@ -1,13 +1,35 @@
 #!/usr/bin/env node
 // Compiles SKILL.md from modules/01–06. Node built-ins only, zero dependencies.
 // modules/ is the single source of truth. Never hand-edit SKILL.md.
-// Usage: node scripts/build-skill.mjs
-import { readFileSync, writeFileSync } from "node:fs";
+// Usage: node scripts/build-skill.mjs [--check]
+//   (no flag)  regenerate SKILL.md from modules/
+//   --check    verify SKILL.md is up to date; write nothing, exit 1 if stale
+// Version comes from package.json — bump it there, never here.
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const VERSION = "1.3.0";
+const checkOnly = process.argv.includes("--check");
+const unknown = process.argv.slice(2).filter((a) => a !== "--check");
+if (unknown.length) fail(`unknown argument(s): ${unknown.join(", ")} — usage: node scripts/build-skill.mjs [--check]`);
+
+function fail(message) {
+  console.error(`build-skill: error: ${message}`);
+  process.exit(1);
+}
+
+function readVersion() {
+  const pkgPath = join(root, "package.json");
+  if (!existsSync(pkgPath)) fail("package.json not found — it carries the skill version; restore it or create it with a \"version\" field.");
+  let pkg;
+  try { pkg = JSON.parse(readFileSync(pkgPath, "utf8")); }
+  catch (e) { fail(`package.json is not valid JSON (${e.message}). Fix it and rerun.`); }
+  if (!pkg.version || !/^\d+\.\d+\.\d+$/.test(pkg.version))
+    fail(`package.json "version" must be semver (got ${JSON.stringify(pkg.version)}).`);
+  return pkg.version;
+}
+const VERSION = readVersion();
 
 const FRONTMATTER = `---
 name: temper
@@ -62,14 +84,50 @@ const MODULES = [
 
 // Strip the module H1 title and its header blockquote; keep every rule below.
 function moduleBody(relPath) {
-  const lines = readFileSync(join(root, relPath), "utf8").split("\n");
+  const abs = join(root, relPath);
+  if (!existsSync(abs))
+    fail(`missing module: ${relPath} — all 6 modules (01–06) are required, in order. Restore the file or fix the MODULES list in this script.`);
+  let raw;
+  try { raw = readFileSync(abs, "utf8"); }
+  catch (e) { fail(`cannot read ${relPath} (${e.message}).`); }
+  const lines = raw.split("\n");
+  if (!lines[0]?.startsWith("# "))
+    fail(`malformed module: ${relPath} must start with an H1 title ("# Module …"); first line is ${JSON.stringify(lines[0] ?? "")}.`);
   let i = 0;
   while (i < lines.length && (lines[i].startsWith("# ") || lines[i].startsWith(">") || lines[i].trim() === "")) i++;
-  return lines.slice(i).join("\n").trim();
+  const body = lines.slice(i).join("\n").trim();
+  if (body.length < 500)
+    fail(`malformed module: ${relPath} body is only ${body.length} chars after its header — a module was probably truncated. Restore it before building.`);
+  return body;
 }
 
 const sections = MODULES.map(([rel, heading]) => `## ${heading}\n\n${moduleBody(rel)}`);
 const out = FRONTMATTER + "\n\n" + [HEADER, ...sections].join("\n\n---\n\n") + "\n";
 
-writeFileSync(join(root, "SKILL.md"), out);
-console.log(`SKILL.md generated from ${MODULES.length} modules (${out.length} chars, ~${Math.round(out.length / 4)} tokens at chars/4).`);
+// Validate the generated master before it touches disk. A build that drops a
+// load-bearing section must fail loudly, never ship a thinner skill.
+const REQUIRED = [
+  ["frontmatter name", "name: temper"],
+  ["frontmatter version", `version: "${VERSION}"`],
+  ["routing table", "## Routing Table"],
+  ["wake phrase", "Boot Temper."],
+  ["hard bans", "## Hard bans"],
+  ["banned copy list", "## Banned copy list"],
+  ["self-audit gate", "Layer 4 — Mandatory Self-Audit Gate"],
+];
+for (const [label, marker] of REQUIRED)
+  if (!out.includes(marker)) fail(`generated SKILL.md is missing its ${label} (marker: ${JSON.stringify(marker)}). Check modules/ and the HEADER in this script; nothing was written.`);
+if (out.indexOf("Layer 4 — Mandatory Self-Audit Gate") < out.indexOf("## Routing Table"))
+  fail("generated SKILL.md has the audit gate before the routing table — module order is broken; nothing was written.");
+
+const skillPath = join(root, "SKILL.md");
+if (checkOnly) {
+  if (!existsSync(skillPath)) fail("SKILL.md does not exist — run: node scripts/build-skill.mjs");
+  if (readFileSync(skillPath, "utf8") !== out)
+    fail("SKILL.md is stale (modules/ or package.json changed since the last build) — run: node scripts/build-skill.mjs");
+  console.log(`SKILL.md is up to date (v${VERSION}, ${out.length} chars, ~${Math.round(out.length / 4)} tokens at chars/4).`);
+} else {
+  try { writeFileSync(skillPath, out); }
+  catch (e) { fail(`cannot write SKILL.md (${e.message}).`); }
+  console.log(`SKILL.md generated from ${MODULES.length} modules (v${VERSION}, ${out.length} chars, ~${Math.round(out.length / 4)} tokens at chars/4).`);
+}

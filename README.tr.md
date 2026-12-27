@@ -22,7 +22,7 @@ Hareket demosu — Temper açılış sayfasının ortaya çıkışı, tek bir im
 
 ![Temper hareket demosu](assets/motion-demo.gif)
 
-Kıyaslama protokolü, puanlama ölçütleri ve sonuçlar: [`evals/README.md`](evals/README.md) · [`evals/rubric.md`](evals/rubric.md) · [`evals/results.md`](evals/results.md).
+Kıyaslama protokolü, puanlama ölçütleri ve sonuçlar: [`evals/README.md`](evals/README.md) · [`evals/rubric.md`](evals/rubric.md) · [`evals/results.md`](evals/results.md). Skorları dikkatle okuyun: şu ana kadar bu, tek agent'lı ve kör olmayan bir öz değerlendirme — yön gösterici, kanıt değil. Tüm sınırlamalar [`evals/LIMITATIONS.md`](evals/LIMITATIONS.md) içinde; [`evals/METHOD.md`](evals/METHOD.md) bağımsız, çok agent'lı, kör hakemli değerlendirmenin nasıl yapılacağını anlatır.
 
 ## Bu neden var?
 
@@ -113,21 +113,29 @@ Yaklaşık token sayıları, yayımlanan dosyalarda karakter ÷ 4 ile ölçülm�
 
 | Dosya | ~Token |
 |---|---|
-| `SKILL.md` (tek dosyalık ana beceri, tüm katmanlar) | 17,170 |
+| `SKILL.md` (tek dosyalık ana beceri, tüm katmanlar) | 17,620 |
 | `modules/01-interrogation-and-dials.md` | 2,650 |
-| `modules/02-ui-taste-and-anti-slop.md` | 3,570 |
+| `modules/02-ui-taste-and-anti-slop.md` | 4,020 |
 | `modules/03-motion-craft.md` | 2,520 |
 | `modules/04-app-and-tool-engineering.md` | 2,840 |
 | `modules/05-human-copywriting.md` | 2,480 |
 | `modules/06-self-audit-gate.md` | 3,020 |
 
-Yönlendirme, tipik yükleri ana dosyanın çok altında tutar: yalnızca metin ≈ 11,700, açılış sayfası ≈ 14,300, yalnızca hareket ≈ 5,500. `SKILL.md`, `modules/` klasöründen `scripts/build-skill.mjs` ile üretilir; modülleri düzenleyin, ana dosyayı asla.
+Yönlendirme, tipik yükleri ana dosyanın çok altında tutar: yalnızca metin ≈ 12,170, açılış sayfası ≈ 14,690, yalnızca hareket ≈ 5,540. `SKILL.md`, `modules/` klasöründen `scripts/build-skill.mjs` ile üretilir; modülleri düzenleyin, ana dosyayı asla.
 
 ## Bu nedir / ne değildir?
 
 **Budur:** iyi çıktıyı çok daha olası, klişe çıktıyı teslim etmeyi agent için çok daha zor hâle getiren, kesin ve emir kipinde yönergeler bütünü. Somut değerler, adlandırılmış eğriler, sert yasaklar, zorunlu ustalık hamleleri ve bir öz-denetim kapısı — çoğu becerinin yok saydığı RTL/Farsça tipografi kuralları da dahil.
 
 **Bu değildir:** kalite, virallik ya da gelir garantisi değildir. Gerçek varlıklarınızı, verilerinizi ya da kanıtınızı uyduramaz — bunlar eksik olduğunda agent'ı sahteleştirmek yerine bunu açıkça söylemeye zorlar. Bir tasarım sistemi, bir bileşen kütüphanesi ya da son kararda kendi yargınızın yerine geçecek bir şey değildir.
+
+## Bilinen Sınırlamalar
+
+- **Değerlendirme şimdilik ince.** Tek agent, öz değerlendirme, kör değil, prompt başına tek çalıştırma. Skorlar yön göstericidir, kanıt değil — bkz. [`evals/LIMITATIONS.md`](evals/LIMITATIONS.md). Bağımsız çok agent'lı sonuçlar henüz yok; [`evals/METHOD.md`](evals/METHOD.md) onları üretmenin yoludur.
+- **Bağlam uzunluğu.** Ana dosya ~17,6 bin token. Uzun bağlamlarda agent ortadaki talimatları — öz denetim kapısı dahil — düşürebilir ya da yok sayabilir («lost in the middle»). Yalnızca yönlendirilen modülleri yüklemek ve yeniden çıpalama ([`USAGE.md`](USAGE.md)) bunu azaltır, ortadan kaldırmaz.
+- **Talimat izlemeye bağımlılık.** Temper, agent'ın okuduğu Markdown'dır; çalışma zamanında hiçbir şey onu dayatmaz. Talimat izlemesi zayıf bir agent onu zayıf uygular.
+- **Görüşlü varsayılanlar.** Yasaklar güçlü bir bakış açısını kodlar. Bunlar, beyan edilen sapma yoluyla (modül 02, Exceptions & Context) varsayılanlardır; evrensel yasa değildir.
+- **Çalışma zamanı dayatması ya da doğrulaması yok.** Öz denetim, agent'ın kendini kontrol etmesidir; harici bir test paketi, tasarım incelemesi ya da kalite, viral olma veya gelir garantisi değildir.
 
 ## Dosya yapısı
 

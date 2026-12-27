@@ -22,7 +22,7 @@ Motion demo — the Temper landing reveal, one signature moment:
 
 ![Temper motion demo](assets/motion-demo.gif)
 
-Benchmark protocol, rubric, and results: [`evals/README.md`](evals/README.md) · [`evals/rubric.md`](evals/rubric.md) · [`evals/results.md`](evals/results.md).
+Benchmark protocol, rubric, and results: [`evals/README.md`](evals/README.md) · [`evals/rubric.md`](evals/rubric.md) · [`evals/results.md`](evals/results.md). Read the scores with care: so far this is a single-agent, unblinded self-eval — directional, not proof. The full caveats are in [`evals/LIMITATIONS.md`](evals/LIMITATIONS.md), and [`evals/METHOD.md`](evals/METHOD.md) describes how to run an independent, multi-agent, blind-judged eval.
 
 ## Why this exists
 
@@ -105,7 +105,7 @@ motion-only 03/06, audit/retheme all, RTL add 02/05. Module 06 always last.
 Never deliver without the Self-Audit Gate.
 ```
 
-See [`QUICKSTART.md`](QUICKSTART.md) for the shortest path.
+See [`QUICKSTART.md`](QUICKSTART.md) for the shortest path and [`USAGE.md`](USAGE.md) for routing, re-anchoring, and failure modes.
 
 ## Token Budget
 
@@ -113,15 +113,17 @@ Approximate tokens, measured at chars ÷ 4 on the shipped files. Modular agents 
 
 | File | ~Tokens |
 |---|---|
-| `SKILL.md` (single-file master, all layers) | 17,170 |
+| `SKILL.md` (single-file master, all layers) | 17,620 |
 | `modules/01-interrogation-and-dials.md` | 2,650 |
-| `modules/02-ui-taste-and-anti-slop.md` | 3,570 |
+| `modules/02-ui-taste-and-anti-slop.md` | 4,020 |
 | `modules/03-motion-craft.md` | 2,520 |
 | `modules/04-app-and-tool-engineering.md` | 2,840 |
 | `modules/05-human-copywriting.md` | 2,480 |
 | `modules/06-self-audit-gate.md` | 3,020 |
 
-Routing keeps typical loads far below the master: copy-only ≈ 11,700, landing ≈ 14,300, motion-only ≈ 5,500. `SKILL.md` is generated from `modules/` by `scripts/build-skill.mjs`; edit modules, never the master.
+Routing keeps typical loads far below the master: copy-only ≈ 12,170, landing ≈ 14,690, motion-only ≈ 5,540. `SKILL.md` is generated from `modules/` by `scripts/build-skill.mjs`; edit modules, never the master.
+
+> **Context warning:** the single-file master is ~17.6k tokens. In a long session, instructions in the middle can be dropped or ignored ("lost in the middle") — the Self-Audit Gate is the first casualty. Load only the routed modules for the task, keep module 06 last, and re-anchor long sessions with the wake phrase plus dials. Practical guidance: [`USAGE.md`](USAGE.md).
 
 ## What this is / what this is not
 
@@ -129,12 +131,21 @@ Routing keeps typical loads far below the master: copy-only ≈ 11,700, landing 
 
 **This is not:** a guarantee of quality, virality, or income. It cannot invent your real assets, data, or proof — where those are missing, it forces the agent to say so plainly instead of faking them. It is not a design system, a component library, or a substitute for your own judgment on the final call.
 
+## Known Limitations
+
+- **Evaluation is thin so far.** One agent, self-eval, unblinded, one run per prompt. Scores are directional, not proof — see [`evals/LIMITATIONS.md`](evals/LIMITATIONS.md). Independent multi-agent results do not exist yet; [`evals/METHOD.md`](evals/METHOD.md) is how to produce them.
+- **Context length.** The master file is ~17.6k tokens. In long contexts an agent can drop or ignore middle instructions, including the audit gate. Routed module loading and re-anchoring ([`USAGE.md`](USAGE.md)) mitigate this; they do not eliminate it.
+- **Instruction-following dependence.** Temper is Markdown an agent reads. Nothing at runtime enforces it — an agent with weak instruction following will follow it weakly, and there is no mechanism to detect that from inside the skill.
+- **Opinionated defaults.** The bans encode one strong point of view. They are defaults with a stated-deviation path (module 02, Exceptions & Context), not universal law; brands and contexts that legitimately need a banned pattern must say so explicitly.
+- **No runtime enforcement or verification.** The self-audit is the agent checking itself. It catches slop the agent can see; it is not an external test suite, a design review, or a guarantee of quality, virality, or income.
+
 ## File structure
 
 ```
 temper/
 ├── README.md          ← you are here (translations: README.fa.md · README.zh-CN.md · README.ar.md · README.es.md · README.tr.md · README.ru.md · README.ja.md)
 ├── QUICKSTART.md      ← zero to "Boot Temper." in under 30 seconds
+├── USAGE.md           ← routing, re-anchoring, failure modes, when not to use
 ├── SKILL.md           ← single-file master skill (all 4 layers, paste-ready)
 ├── modules/
 │   ├── 01-interrogation-and-dials.md
@@ -151,6 +162,8 @@ temper/
 │   ├── prompts.md     ← 5 benchmark prompts with pass/fail criteria
 │   ├── rubric.md      ← 5-point scoring rubric + LLM-as-a-Judge prompt
 │   ├── results.md     ← Raw vs Temper results table (real run data)
+│   ├── METHOD.md      ← independent multi-agent blind-judged eval method
+│   ├── LIMITATIONS.md ← what the current scores do and do not prove
 │   └── runs/          ← archived eval run outputs
 ├── assets/
 │   ├── README.md      ← visual-proof capture checklist
@@ -158,7 +171,8 @@ temper/
 │   ├── motion-demo.gif
 │   └── demo/          ← raw vs Temper demo pages behind the screenshots
 ├── scripts/
-│   └── build-skill.mjs ← compiles SKILL.md from modules/ (Node built-ins only)
+│   └── build-skill.mjs ← compiles SKILL.md from modules/ (Node built-ins only; --check verifies)
+├── package.json       ← repo tooling only: version source + build/check scripts, zero dependencies
 ├── .cursor/rules/
 │   └── temper.mdc     ← ready Cursor rule with routing table
 ├── CHANGELOG.md

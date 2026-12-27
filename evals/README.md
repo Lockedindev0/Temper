@@ -2,6 +2,8 @@
 
 Pure Markdown. No scripts, no runners, no dependencies. Five prompts in [`prompts.md`](prompts.md) that test whether an agent actually levels up after booting Temper — or just says it did.
 
+**Status, honestly:** the only scored run so far is a single-agent, unblinded self-eval. Read [`LIMITATIONS.md`](LIMITATIONS.md) before quoting any score. For evidence that means more, run the independent, multi-agent, blind-judged protocol in [`METHOD.md`](METHOD.md) and contribute the results.
+
 ## How to run an A/B eval
 
 1. Pick one prompt from [`prompts.md`](prompts.md). Copy it exactly.

@@ -46,6 +46,6 @@ Scoring: [`rubric.md`](rubric.md) — five criteria, 1–5 each, total /25, auto
 |  | GPT — | 5 Human Copywriting | A raw | — |  |  |  |  |  |  |  |  |  |
 |  | GPT — | 5 Human Copywriting | B Temper | M_ · Mo_ · B_ |  |  |  |  |  |  |  |  |  |
 
-Claude rows above are a single-agent self-eval (same agent ran and scored both sides, unblinded — see the run file for caveats). Gemini and GPT rows are empty because they were not run.
+Claude rows above are a single-agent self-eval (same agent ran and scored both sides, unblinded — see the run file and [`LIMITATIONS.md`](LIMITATIONS.md) for caveats; the uniform 8/25 raw totals are the automatic-fail cap, explained there). Gemini and GPT rows are empty because they were not run. Independent runs following [`METHOD.md`](METHOD.md) are welcome via pull request.
 
 Add rows for other agent families (Meta Muse, Grok bots, Cursor, Codex) in the same format. Temper version under test belongs in the Output link note or the commit that adds the row.

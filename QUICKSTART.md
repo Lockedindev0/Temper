@@ -56,8 +56,10 @@ Never deliver without the Self-Audit Gate.
 
 Any AI agent works the same way.
 
+> **Context warning:** `SKILL.md` is ~17.6k tokens. In a long session, instructions in the middle can be dropped or ignored ("lost in the middle") — the Self-Audit Gate is the first casualty. Load only the routed modules for the task, keep module 06 last, and re-anchor long sessions with **"Boot Temper."** plus the dials. See [`USAGE.md`](USAGE.md).
+
 ## Then what
 
 - Dials too quiet or too loud? Say "Boldness 5, Motion 2" — the agent re-locks.
 - Have a reference you like? Paste it. The agent extracts grammar, never clones.
-- Full rules: [`SKILL.md`](SKILL.md) · Modules: [`modules/`](modules/01-interrogation-and-dials.md) · Examples: [`examples/`](examples/01-landing-page-before-after.md)
+- Full rules: [`SKILL.md`](SKILL.md) · Practical usage: [`USAGE.md`](USAGE.md) · Modules: [`modules/`](modules/01-interrogation-and-dials.md) · Examples: [`examples/`](examples/01-landing-page-before-after.md)

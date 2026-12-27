@@ -31,6 +31,25 @@ Forbidden as defaults. Allowed only when the user explicitly requests that exact
 | 14 | Stock-photo people smiling at laptops; generic AI illustration as filler | Says nothing about this product | Product UI, diagrams, data, typography as visual; real photography with intent |
 | 15 | Pure #000 text on pure #FFF for long reading; pure #FFF on pure #000 in dark mode | Harsh vibration, halation | Ink #141414–#1A1A1A on paper #FAFAF8-ish; off-white #EDEDEA on lifted dark surfaces |
 
+## Exceptions & context — strong defaults, not absolute law
+
+The bans above are strong defaults. They exist because each one is what an agent ships when it stops thinking — not because the pattern is evil in every context. A deviation is allowed only when **all three** hold:
+
+1. **Explicit reason** tied to the brief, the brand, or the audience — stated before building, not invented after.
+2. **Recorded in the delivery note** as its own line: `Deviation: [banned item] because [reason].` A silent deviation is a violation.
+3. **Executed with intent** — the exception becomes a designed decision with the same craft bar as everything else, never filler.
+
+Never a reason: laziness, deadline drift, "it looked fine", or the agent's default taste reasserting itself. If the only argument for the exception is convenience, the ban stands.
+
+Legitimate examples:
+
+- **Purple/blue gradient** when the brand identity itself is built on it (an existing logo, packaging, and guidelines the audience already recognizes) — derived from the brand's actual colors, with flat fields and solid surfaces everywhere else.
+- **Glassmorphism** in a spatial/VR or camera-overlay UI, where translucency carries real information about what sits behind the panel — not as decoration on a marketing page.
+- **Centered hero** for a single-message announcement (a launch date, a memorial, a one-action campaign page) where one focal moment is the entire job and asymmetry would dilute it.
+- **Icon-in-a-circle grid** in a settings or app-launcher surface where uniform, scannable entry points are the usability requirement — with specific labels, not interchangeable feature copy.
+
+One deviation per view is the ceiling. Two or more means the concept is wrong; redo Layer 2 instead of stacking exceptions.
+
 ## Positive craft moves — required, not optional
 
 Bans remove slop; these moves create taste. Every non-trivial build must show them:

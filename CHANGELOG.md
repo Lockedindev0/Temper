@@ -2,6 +2,25 @@
 
 All notable changes to Temper are listed here. Versions follow semantic versioning: rule changes that alter agent behavior bump the minor version; wording fixes bump the patch version.
 
+## 1.3.1
+
+Review-fix pass: honest evaluation framing, hardened build script, context warnings, stated-deviation exceptions. No ban was softened; the exception path requires an explicit reason recorded in the delivery note.
+
+### Added
+
+- **`evals/LIMITATIONS.md`** — frank limits of the current scores: single agent (Muse Spark), self-eval, unblinded, raw runs deliberately unassisted, uniform 8/25 raw totals explained as the automatic-fail cap, no independent or multi-agent runs yet. Scores are directional, not proof.
+- **`evals/METHOD.md`** — independent multi-agent evaluation method: fresh sessions, multiple agent families, anonymized outputs, blind third-party judging with the rubric, repeats with spread, contributing results via pull request.
+- **`USAGE.md`** — routing per task, dials, wake phrase and long-session re-anchoring, Audit/Retheme usage, when not to use Temper, common failure modes and fixes.
+- **Exceptions & Context** (module 02): bans are strong defaults; deviation requires an explicit reason tied to brief/brand/audience, recorded in the delivery note as `Deviation: X because Y`, never silent, never for convenience. Four legitimate examples; one deviation per view ceiling.
+- **Known Limitations** section in README (mirrored in all 7 translations), context-length warning in README and QUICKSTART, realistic evaluation wording linked to `evals/LIMITATIONS.md`.
+- **`package.json`** (repo tooling only, zero dependencies): single version source for the build script, `build`/`check` scripts.
+
+### Changed
+
+- **`scripts/build-skill.mjs` hardened:** missing module, malformed module header, truncated body, invalid `package.json`, and write failures all fail with a clear message naming the file and a non-zero exit; generated output is validated (frontmatter, routing table, hard bans, banned copy list, audit gate last) before writing; `--check` mode verifies `SKILL.md` is up to date without writing. Version is read from `package.json` instead of being hardcoded.
+- Token Budget recounted on shipped files: `SKILL.md` ≈ 17,620, module 02 ≈ 4,020; routed loads copy-only ≈ 12,170, landing ≈ 14,690, motion-only ≈ 5,540.
+- CONTRIBUTING completed: build/check commands, eval contribution path, translation updates when README changes.
+
 ## 1.3.0
 
 Progressive disclosure, single source of truth, IDE integration, judge rubric, visual-proof scaffolding.
