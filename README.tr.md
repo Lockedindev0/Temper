@@ -83,7 +83,7 @@ Beceri, agent'ın seviyesini yükseltmesi için agent'a verilir. İki format, ay
 
 Başka her yapay zekâ agent'ı da aynı şekilde çalışır: ona `SKILL.md` dosyasını ya da modülleri sırasıyla verin.
 
-## Hızlı kurulum
+## Agent bazında kurulum
 
 **Sohbet agent'ı (Meta Muse, Grok, herhangi bir sohbet agent'ı) — 30 saniyeden kısa sürede:**
 

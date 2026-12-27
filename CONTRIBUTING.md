@@ -32,3 +32,5 @@ README ships in 8 languages (`README.md` plus `README.fa.md`, `README.zh-CN.md`,
 ## Issues
 
 Report where an agent followed the skill and still shipped slop: the prompt, the dials, the output, and which rule failed to catch it. That is the most useful contribution there is.
+
+`README.md` is the canonical English source. When a major section changes there, update the localized `README.*.md` files in the same change, or declare them stale in the PR.

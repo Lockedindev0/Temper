@@ -83,7 +83,7 @@ La skill se le entrega a un agente para que el agente suba de nivel. Dos formato
 
 Cualquier otro agente de IA funciona igual: dale `SKILL.md`, o los módulos en orden.
 
-## Instalación rápida
+## Instalación por agente
 
 **Agente de chat (Meta Muse, Grok, cualquier agente de chat) — menos de 30 segundos:**
 

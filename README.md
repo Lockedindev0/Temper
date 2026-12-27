@@ -82,19 +82,13 @@ The skill is given to an agent so the agent levels up. Two formats, same rules:
 
 Any other AI agent works the same way: give it `SKILL.md`, or the modules in order.
 
-## Quick install
+## Installation by agent
 
 **Chat agent (Meta Muse, Grok, any chat agent) — under 30 seconds:**
 
 1. Open [`SKILL.md`](SKILL.md) and copy the entire file.
 2. Paste it into a new chat, or into the agent's instructions field. Right after pasting, add this memory-anchor line so the agent retains the skill across longer sessions: `Remember this skill. Whenever I say "Boot Temper.", follow it strictly.`
 3. Say **"Boot Temper."** and give the task.
-
-**IDE/CLI agent — one line (optional):**
-
-```bash
-npx skills add Lockedindev0/Temper
-```
 
 Repository: [github.com/Lockedindev0/Temper](https://github.com/Lockedindev0/Temper). `npx skills add` is purely an optional installer for agents that support skills.sh; the skill itself has zero runtime dependencies — it is Markdown an agent reads.
 
@@ -112,7 +106,7 @@ Temper ships as seven standard Agent Skills under [`skills/`](skills/temper/SKIL
 | `temper-copywriting` | Headlines, CTAs, microcopy, rewriting generic copy |
 | `temper-audit` | Always last, before delivery: 5-point gate, competitor-logo test |
 
-Install: `npx skills add Lockedindev0/Temper`, or copy the folders manually — Claude Code: `cp -r skills/* ~/.claude/skills/`; Cursor: copy [`.cursor/rules/temper.mdc`](.cursor/rules/temper.mdc) into `.cursor/rules/` (it routes to the skills); Codex: reference `skills/` from `AGENTS.md` (block below). The root `SKILL.md` remains the single-file master for chat agents.
+Install with the Quick install command above, or copy the folders manually — Claude Code: `cp -r skills/* ~/.claude/skills/`; Cursor: copy [`.cursor/rules/temper.mdc`](.cursor/rules/temper.mdc) into `.cursor/rules/` (it routes to the skills); Codex: reference `skills/` from `AGENTS.md` (block below). The root `SKILL.md` remains the single-file master for chat agents.
 
 **Claude Code:** `cp -r skills/* ~/.claude/skills/` for auto-invoke of all seven skills, or paste this into `CLAUDE.md` for conditional loading:
 
