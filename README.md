@@ -4,9 +4,9 @@
 
 **Taste is a system, not a vibe.**
 
-A zero-dependency agent bootstrapping skill that levels up any agent — Meta Muse, Grok bots, Claude Code, Cursor, Codex, or any other AI agent — across design, motion, interactive tools, and copywriting. Paste one file, say **"Boot Temper."**, and the agent stops shipping generic output.
+Agents write good code and bad taste. Left alone, they ship the same purple gradient, the same centered hero, the same empty words.
 
-Pure Markdown. No CLI, no API keys, no network calls, nothing to install.
+Temper is a set of rules that stops that: lock the direction first, ban the defaults, check the work before delivery. It covers design, motion, interactive tools, and copy. Pure Markdown, no dependencies, no API keys.
 
 ## Quick install
 
