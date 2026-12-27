@@ -107,6 +107,12 @@ Never deliver without the Self-Audit Gate.
 
 Consulta [`QUICKSTART.md`](QUICKSTART.md) para el camino más corto.
 
+### Agent Skills (formato estándar)
+
+Temper se distribuye como siete Agent Skills estándar en [`skills/`](skills/temper/SKILL.md), cada una con su carpeta, su `SKILL.md` y su descripción de activación automática: `temper` (orquestadora: enrutado, diales de gusto, nota de entrega), `temper-interrogation` (inicio de cada tarea: brief y diales), `temper-ui-taste` (diseño de interfaces: prohibiciones, excepciones, RTL/persa), `temper-motion` (movimiento), `temper-app-states` (paneles y herramientas: estados y accesibilidad), `temper-copywriting` (textos humanos) y `temper-audit` (siempre al final, antes de entregar).
+
+Instalación: `npx skills add Lockedindev0/Temper`, o copia las carpetas a mano — Claude Code: `cp -r skills/* ~/.claude/skills/`; Cursor: copia [`.cursor/rules/temper.mdc`](.cursor/rules/temper.mdc) en `.cursor/rules/`; Codex: referencia `skills/` desde `AGENTS.md`. El `SKILL.md` de la raíz sigue siendo el archivo maestro único para agentes de chat.
+
 ## Presupuesto de tokens
 
 Tokens aproximados, medidos como caracteres ÷ 4 en los archivos publicados. Los agentes modulares pagan solo por los módulos que cargan; los agentes de chat pagan el total del archivo único una vez por sesión.
@@ -120,8 +126,15 @@ Tokens aproximados, medidos como caracteres ÷ 4 en los archivos publicados. Los
 | `modules/04-app-and-tool-engineering.md` | 2,840 |
 | `modules/05-human-copywriting.md` | 2,480 |
 | `modules/06-self-audit-gate.md` | 3,020 |
+| `skills/temper/SKILL.md` | 880 |
+| `skills/temper-interrogation/SKILL.md` | 2,710 |
+| `skills/temper-ui-taste/SKILL.md` | 4,080 |
+| `skills/temper-motion/SKILL.md` | 2,560 |
+| `skills/temper-app-states/SKILL.md` | 2,880 |
+| `skills/temper-copywriting/SKILL.md` | 2,530 |
+| `skills/temper-audit/SKILL.md` | 3,070 |
 
-El enrutamiento mantiene las cargas típicas muy por debajo del maestro: solo texto ≈ 12,170, landing ≈ 14,690, solo movimiento ≈ 5,540. `SKILL.md` se genera a partir de `modules/` mediante `scripts/build-skill.mjs`; edita los módulos, nunca el maestro.
+El enrutamiento mantiene las cargas típicas muy por debajo del maestro: solo texto ≈ 13,270, landing ≈ 15,830, solo movimiento ≈ 6,510. `SKILL.md` se genera a partir de `modules/` mediante `scripts/build-skill.mjs`; edita los módulos, nunca el maestro.
 
 ## Qué es esto / qué no es
 
@@ -151,6 +164,14 @@ temper/
 ├── README.ja.md       ← traducción al japonés
 ├── QUICKSTART.md      ← de cero a "Boot Temper." en menos de 30 segundos
 ├── SKILL.md           ← skill maestra de archivo único (las 4 capas, lista para pegar)
+├── skills/            ← Agent Skills
+│   ├── temper/SKILL.md
+│   ├── temper-interrogation/SKILL.md
+│   ├── temper-ui-taste/SKILL.md
+│   ├── temper-motion/SKILL.md
+│   ├── temper-app-states/SKILL.md
+│   ├── temper-copywriting/SKILL.md
+│   └── temper-audit/SKILL.md
 ├── modules/
 │   ├── 01-interrogation-and-dials.md
 │   ├── 02-ui-taste-and-anti-slop.md

@@ -107,6 +107,12 @@ Never deliver without the Self-Audit Gate.
 
 Кратчайший путь — в [`QUICKSTART.md`](QUICKSTART.md).
 
+### Agent Skills (стандартный формат)
+
+Temper распространяется как семь стандартных Agent Skills в [`skills/`](skills/temper/SKILL.md), у каждого своя папка, свой `SKILL.md` и описание автозапуска: `temper` (оркестратор: маршрутизация, ручки вкуса, заметка о сдаче), `temper-interrogation` (начало каждой задачи: бриф и ручки), `temper-ui-taste` (дизайн интерфейсов: запреты, исключения, RTL/персидский), `temper-motion` (моушен), `temper-app-states` (дашборды и инструменты: состояния и доступность), `temper-copywriting` (человеческие тексты) и `temper-audit` (всегда последним, перед сдачей).
+
+Установка: `npx skills add Lockedindev0/Temper` или скопируйте папки вручную — Claude Code: `cp -r skills/* ~/.claude/skills/`; Cursor: скопируйте [`.cursor/rules/temper.mdc`](.cursor/rules/temper.mdc) в `.cursor/rules/`; Codex: сошлитесь на `skills/` из `AGENTS.md`. Корневой `SKILL.md` остаётся однофайловым мастером для чат-агентов.
+
 ## Бюджет токенов
 
 Приблизительное число токенов, измеренное как символы ÷ 4 по поставляемым файлам. Модульные агенты платят только за загруженные модули; чат-агенты платят итог одного файла один раз за сессию.
@@ -120,8 +126,15 @@ Never deliver without the Self-Audit Gate.
 | `modules/04-app-and-tool-engineering.md` | 2,840 |
 | `modules/05-human-copywriting.md` | 2,480 |
 | `modules/06-self-audit-gate.md` | 3,020 |
+| `skills/temper/SKILL.md` | 880 |
+| `skills/temper-interrogation/SKILL.md` | 2,710 |
+| `skills/temper-ui-taste/SKILL.md` | 4,080 |
+| `skills/temper-motion/SKILL.md` | 2,560 |
+| `skills/temper-app-states/SKILL.md` | 2,880 |
+| `skills/temper-copywriting/SKILL.md` | 2,530 |
+| `skills/temper-audit/SKILL.md` | 3,070 |
 
-Маршрутизация держит типичные загрузки намного ниже мастера: только текст ≈ 12,170, лендинг ≈ 14,690, только моушен ≈ 5,540. `SKILL.md` генерируется из `modules/` скриптом `scripts/build-skill.mjs`; редактируйте модули, никогда — мастер.
+Маршрутизация держит типичные загрузки намного ниже мастера: только текст ≈ 13,270, лендинг ≈ 15,830, только моушен ≈ 6,510. `SKILL.md` генерируется из `modules/` скриптом `scripts/build-skill.mjs`; редактируйте модули, никогда — мастер.
 
 ## Что это / чем это не является
 
@@ -151,6 +164,14 @@ temper/
 ├── README.ja.md       ← перевод на японский
 ├── QUICKSTART.md      ← от нуля до "Boot Temper." меньше чем за 30 секунд
 ├── SKILL.md           ← мастер-скилл в одном файле (все 4 слоя, готов к вставке)
+├── skills/            ← Agent Skills
+│   ├── temper/SKILL.md
+│   ├── temper-interrogation/SKILL.md
+│   ├── temper-ui-taste/SKILL.md
+│   ├── temper-motion/SKILL.md
+│   ├── temper-app-states/SKILL.md
+│   ├── temper-copywriting/SKILL.md
+│   └── temper-audit/SKILL.md
 ├── modules/
 │   ├── 01-interrogation-and-dials.md
 │   ├── 02-ui-taste-and-anti-slop.md

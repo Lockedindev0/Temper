@@ -4,7 +4,7 @@ Temper is instructions, not enforcement. How you load it decides how much of it 
 
 ## Load only what the task needs
 
-`SKILL.md` is ~17k tokens. In a long context, instructions in the middle get dropped or ignored ("lost in the middle") — the audit gate at the end is the first casualty, and it is the part that catches slop. Modular agents should load only the routed modules:
+`SKILL.md` is ~17.6k tokens. In a long context, instructions in the middle get dropped or ignored ("lost in the middle") — the audit gate at the end is the first casualty, and it is the part that catches slop. Prefer the standard Agent Skills in `skills/`: install once (`npx skills add Lockedindev0/Temper`, or `cp -r skills/* ~/.claude/skills/` for Claude Code) and let the agent load only the routed `temper-*` skills — motion-only work pays ~6.5k tokens instead of 17.6k. The table below maps tasks to modules; skill names match one-to-one (01 = `temper-interrogation`, 02 = `temper-ui-taste`, 03 = `temper-motion`, 04 = `temper-app-states`, 05 = `temper-copywriting`, 06 = `temper-audit`), with `temper` as orchestrator:
 
 | Task type | Load | Skip |
 |---|---|---|
@@ -15,7 +15,7 @@ Temper is instructions, not enforcement. How you load it decides how much of it 
 | Audit / Retheme existing product | 01 · 02 · 03 · 04 · 05 · 06 | — |
 | RTL / Persian surface | add 02 · 05 to the row above | — |
 
-Module 06 (Self-Audit Gate) always loads last, immediately before delivery. Chat agents holding the single file should apply the same rows as attention discipline and start a fresh chat for a new surface instead of stacking tasks in one thread.
+`temper-audit` (module 06, Self-Audit Gate) always loads last, immediately before delivery. Chat agents holding the single file should apply the same rows as attention discipline and start a fresh chat for a new surface instead of stacking tasks in one thread.
 
 ## Wake phrase and re-anchoring
 

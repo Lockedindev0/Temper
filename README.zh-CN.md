@@ -107,6 +107,12 @@ Never deliver without the Self-Audit Gate.
 
 最短路径见 [`QUICKSTART.md`](QUICKSTART.md)。
 
+### Agent Skills（标准格式）
+
+Temper 以七个标准 Agent Skills 的形式发布在 [`skills/`](skills/temper/SKILL.md) 下，每个技能都有自己的文件夹、`SKILL.md` 和自动触发描述：`temper`（协调器：路由、品味旋钮、交付说明）、`temper-interrogation`（每个任务的开始：简报与旋钮）、`temper-ui-taste`（界面设计：硬性禁令、例外、RTL/波斯语）、`temper-motion`（动效）、`temper-app-states`（仪表盘与工具：状态与无障碍）、`temper-copywriting`（人性化文案）、`temper-audit`（始终最后，交付前）。
+
+安装：`npx skills add Lockedindev0/Temper`，或手动复制文件夹——Claude Code：`cp -r skills/* ~/.claude/skills/`；Cursor：将 [`.cursor/rules/temper.mdc`](.cursor/rules/temper.mdc) 复制到 `.cursor/rules/`；Codex：在 `AGENTS.md` 中引用 `skills/`。 根目录的 `SKILL.md` 仍是供聊天智能体使用的单文件主技能。
+
 ## Token 预算
 
 近似 token 数，按已发布文件的字符数 ÷ 4 测算。模块化智能体只为其加载的模块付费；聊天智能体每个会话只需支付一次单文件总量。
@@ -120,8 +126,15 @@ Never deliver without the Self-Audit Gate.
 | `modules/04-app-and-tool-engineering.md` | 2,840 |
 | `modules/05-human-copywriting.md` | 2,480 |
 | `modules/06-self-audit-gate.md` | 3,020 |
+| `skills/temper/SKILL.md` | 880 |
+| `skills/temper-interrogation/SKILL.md` | 2,710 |
+| `skills/temper-ui-taste/SKILL.md` | 4,080 |
+| `skills/temper-motion/SKILL.md` | 2,560 |
+| `skills/temper-app-states/SKILL.md` | 2,880 |
+| `skills/temper-copywriting/SKILL.md` | 2,530 |
+| `skills/temper-audit/SKILL.md` | 3,070 |
 
-路由让典型加载量远低于主文件：纯文案 ≈ 12,170，落地页 ≈ 14,690，纯动效 ≈ 5,540。`SKILL.md` 由 `scripts/build-skill.mjs` 从 `modules/` 生成；请编辑模块，永远不要编辑主文件。
+路由让典型加载量远低于主文件：纯文案 ≈ 13,270，落地页 ≈ 15,830，纯动效 ≈ 6,510。`SKILL.md` 由 `scripts/build-skill.mjs` 从 `modules/` 生成；请编辑模块，永远不要编辑主文件。
 
 ## 这是什么 / 这不是什么
 
@@ -151,6 +164,14 @@ temper/
 ├── README.ja.md       ← 日语翻译
 ├── QUICKSTART.md      ← 30 秒内从零到 "Boot Temper."
 ├── SKILL.md           ← 单文件主技能（全部 4 个层级，可直接粘贴）
+├── skills/            ← Agent Skills
+│   ├── temper/SKILL.md
+│   ├── temper-interrogation/SKILL.md
+│   ├── temper-ui-taste/SKILL.md
+│   ├── temper-motion/SKILL.md
+│   ├── temper-app-states/SKILL.md
+│   ├── temper-copywriting/SKILL.md
+│   └── temper-audit/SKILL.md
 ├── modules/
 │   ├── 01-interrogation-and-dials.md
 │   ├── 02-ui-taste-and-anti-slop.md

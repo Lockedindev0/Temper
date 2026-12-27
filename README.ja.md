@@ -107,6 +107,12 @@ Never deliver without the Self-Audit Gate.
 
 最短の手順は [`QUICKSTART.md`](QUICKSTART.md) を参照してください。
 
+### Agent Skills（標準フォーマット）
+
+Temper は [`skills/`](skills/temper/SKILL.md) 配下の7つの標準 Agent Skills として配布されます。各スキルに独自のフォルダ、`SKILL.md`、自動トリガー用の説明があります：`temper`（オーケストレーター：ルーティング、センス・ダイヤル、納品ノート）、`temper-interrogation`（あらゆるタスクの開始：ブリーフとダイヤル）、`temper-ui-taste`（UIデザイン：禁止事項、例外、RTL／ペルシャ語）、`temper-motion`（モーション）、`temper-app-states`（ダッシュボードとツール：状態とアクセシビリティ）、`temper-copywriting`（人間らしいコピー）、`temper-audit`（常に最後、納品前）。
+
+インストール：`npx skills add Lockedindev0/Temper`、またはフォルダを手動でコピー——Claude Code：`cp -r skills/* ~/.claude/skills/`；Cursor：[`.cursor/rules/temper.mdc`](.cursor/rules/temper.mdc) を `.cursor/rules/` にコピー；Codex：`AGENTS.md` から `skills/` を参照。 ルートの `SKILL.md` はチャットエージェント向けの単一ファイル版マスターとして残ります。
+
 ## トークン予算
 
 おおよそのトークン数。出荷ファイルの文字数 ÷ 4 で測定。モジュラー型エージェントは読み込んだモジュール分だけを支払い、チャットエージェントはセッションごとに1回、単一ファイルの合計を支払います。
@@ -120,8 +126,15 @@ Never deliver without the Self-Audit Gate.
 | `modules/04-app-and-tool-engineering.md` | 2,840 |
 | `modules/05-human-copywriting.md` | 2,480 |
 | `modules/06-self-audit-gate.md` | 3,020 |
+| `skills/temper/SKILL.md` | 880 |
+| `skills/temper-interrogation/SKILL.md` | 2,710 |
+| `skills/temper-ui-taste/SKILL.md` | 4,080 |
+| `skills/temper-motion/SKILL.md` | 2,560 |
+| `skills/temper-app-states/SKILL.md` | 2,880 |
+| `skills/temper-copywriting/SKILL.md` | 2,530 |
+| `skills/temper-audit/SKILL.md` | 3,070 |
 
-ルーティングにより、典型的な読み込みはマスターを大きく下回ります：コピー専用 ≈ 12,170、ランディング ≈ 14,690、モーション専用 ≈ 5,540。`SKILL.md` は `scripts/build-skill.mjs` により `modules/` から生成されます；編集するのはモジュールで、マスターは決して編集しないでください。
+ルーティングにより、典型的な読み込みはマスターを大きく下回ります：コピー専用 ≈ 13,270、ランディング ≈ 15,830、モーション専用 ≈ 6,510。`SKILL.md` は `scripts/build-skill.mjs` により `modules/` から生成されます；編集するのはモジュールで、マスターは決して編集しないでください。
 
 ## これは何か / 何ではないか
 
@@ -151,6 +164,14 @@ temper/
 ├── README.ja.md       ← 日本語訳
 ├── QUICKSTART.md      ← ゼロから "Boot Temper." まで30秒未満
 ├── SKILL.md           ← 単一ファイル版マスター・スキル（全4レイヤー、貼り付け可能）
+├── skills/            ← Agent Skills
+│   ├── temper/SKILL.md
+│   ├── temper-interrogation/SKILL.md
+│   ├── temper-ui-taste/SKILL.md
+│   ├── temper-motion/SKILL.md
+│   ├── temper-app-states/SKILL.md
+│   ├── temper-copywriting/SKILL.md
+│   └── temper-audit/SKILL.md
 ├── modules/
 │   ├── 01-interrogation-and-dials.md
 │   ├── 02-ui-taste-and-anti-slop.md

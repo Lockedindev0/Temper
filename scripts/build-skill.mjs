@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-// Compiles SKILL.md from modules/01–06. Node built-ins only, zero dependencies.
-// modules/ is the single source of truth. Never hand-edit SKILL.md.
+// Compiles root SKILL.md AND skills/*/SKILL.md (standard Agent Skills format)
+// from modules/01–06. Node built-ins only, zero dependencies.
+// modules/ is the single source of truth. Never hand-edit generated SKILL.md files.
 // Usage: node scripts/build-skill.mjs [--check]
-//   (no flag)  regenerate SKILL.md from modules/
-//   --check    verify SKILL.md is up to date; write nothing, exit 1 if stale
+//   (no flag)  regenerate SKILL.md + skills/*/SKILL.md from modules/
+//   --check    verify every generated file is up to date; write nothing, exit 1 if stale
 // Version comes from package.json — bump it there, never here.
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -120,14 +121,156 @@ for (const [label, marker] of REQUIRED)
 if (out.indexOf("Layer 4 — Mandatory Self-Audit Gate") < out.indexOf("## Routing Table"))
   fail("generated SKILL.md has the audit gate before the routing table — module order is broken; nothing was written.");
 
-const skillPath = join(root, "SKILL.md");
+
+// ---------------------------------------------------------------------------
+// Standard Agent Skills: skills/<name>/SKILL.md, generated from the same
+// modules. Each skill is independently loadable; temper (orchestrator) routes
+// to the temper-* skills, temper-audit always loads last.
+// ---------------------------------------------------------------------------
+function skillFrontmatter(name, description) {
+  return `---
+name: ${name}
+description: "${description}"
+license: MIT
+metadata:
+  version: "${VERSION}"
+---`;
+}
+const GENERATED = "<!-- Generated from modules/ by scripts/build-skill.mjs — edit modules/, not this file. -->";
+
+const ORCHESTRATOR = `${GENERATED}
+
+# Temper
+
+**Taste is a system, not a vibe.**
+
+Wake phrase: **"Boot Temper."** (also: "temper mode on"). This is the orchestrator skill: it routes the task to the temper-* skills below and enforces the pipeline. Load only the skills the task needs — never all of them by default. \`temper-audit\` always loads last, before delivery. Never deliver without it.
+
+## Routing — which temper-* skills to load
+
+| Task type | Load | Skip |
+|---|---|---|
+| Landing page / marketing site | temper-interrogation · temper-ui-taste · temper-motion · temper-copywriting · temper-audit | temper-app-states |
+| Dashboard / tool / app | temper-interrogation · temper-ui-taste · temper-motion · temper-app-states · temper-audit | temper-copywriting unless copy is in scope |
+| Copy-only | temper-interrogation · temper-ui-taste · temper-copywriting · temper-audit | temper-motion · temper-app-states |
+| Motion-only | temper-motion · temper-audit | the rest |
+| Audit / Retheme existing product | all six temper-* skills | — |
+| RTL / Persian surface | add temper-ui-taste · temper-copywriting to the row above | — |
+
+## The 4-layer pipeline
+
+| Layer | Skill(s) | Job |
+|---|---|---|
+| 1 Rapid Interrogation | temper-interrogation | Lock goal, reference, medium, Taste Dials |
+| 2 Core Taste & Anti-Slop | temper-ui-taste (+ temper-copywriting for words) | Ban slop; art direction before code |
+| 3 Motion & Tool Engineering | temper-motion · temper-app-states | Physics-based motion; real product states |
+| 4 Mandatory Self-Audit Gate | temper-audit | 5-point inspection; fix before delivery |
+
+Never skip Layer 2 to start coding. Never deliver without Layer 4.
+
+## Taste Dials (locked in temper-interrogation, scale 1–5)
+
+| Dial | 1 | 3 (default) | 5 |
+|---|---|---|---|
+| Minimalism | Dense, information-rich | Balanced density, clear grouping | Near-empty; one element owns the screen |
+| Motion Intensity | State changes only | Staggered reveals + one signature moment | Motion is the product |
+| Visual Boldness | Neutral, quiet, system-like | Distinct display type + one strong accent | Type as image, rule-breaking layout |
+
+Quick Modes: Landing (Minimalism 3–4 · Motion 3–4 · Boldness 4–5) · Tool/Dashboard (2–3 · 1–2 · 2) · Copy-only (taste + copy + audit) · Audit/Retheme (dials inherited, logic untouched). "Just build it" → opinionated defaults stated in one line: \`Building with: [dials] — [one-line concept] · [signature move]\`.
+
+## Delivery note (5 lines, after temper-audit passes)
+
+\`\`\`
+Dials: Minimalism X · Motion Y · Boldness Z
+Concept: [one sentence]
+Verified: [checks actually run — never claim a check not run]
+Known limits: [honest gaps, or "none"]
+Why this direction: [one strong sentence of point of view]
+\`\`\`
+
+Pure copywriting / short text-only deliverables omit the full note so the text copy-pastes cleanly. Any deviation from a hard ban is recorded here as \`Deviation: X because Y\` (see temper-ui-taste, Exceptions & Context).`;
+
+const SUBSKILLS = [
+  {
+    name: "temper-interrogation", module: 0, title: "Temper — Rapid Interrogation & Taste Dials",
+    description: "Locks the brief, Taste Dials (Minimalism, Motion Intensity, Visual Boldness 1-5), Quick Modes, and reference grammar before any design, build, or copy work. Use at the start of every Temper task, or when scope, audience, or direction is unclear.",
+    when: "Load first, before generation. Siblings: temper-ui-taste (art direction), temper-motion, temper-app-states, temper-copywriting; temper-audit always last.",
+    markers: ["Taste Dials", "Quick Modes", "Reference Extraction Protocol"],
+  },
+  {
+    name: "temper-ui-taste", module: 1, title: "Temper — UI Taste & Anti-Slop Engine",
+    description: "Sets art direction and bans generic UI slop: hard bans with stated-deviation exceptions, positive craft moves, type/color/grid, RTL and Persian typography, CSS logical properties. Use when designing or redesigning any interface, landing page, dashboard, or RTL surface.",
+    when: "Load after temper-interrogation, before code. Siblings: temper-motion, temper-app-states, temper-copywriting; temper-audit always last.",
+    markers: ["Hard bans", "Exceptions & context", "ms-*", "RTL"],
+  },
+  {
+    name: "temper-motion", module: 2, title: "Temper — Motion Craft",
+    description: "Physics-based motion craft: named easing, springs, duration bands, stagger, GPU-composited transform/opacity only, mandatory prefers-reduced-motion. Use when animating interfaces, transitions, reveals, or micro-interactions, or reviewing motion quality and performance.",
+    when: "Load for any animation work; skip on copy-only tasks. Siblings: temper-ui-taste, temper-app-states; temper-audit always last.",
+    markers: ["prefers-reduced-motion", "transform", "width"],
+  },
+  {
+    name: "temper-app-states", module: 3, title: "Temper — App & Tool Engineering",
+    description: "Builds complete interactive tools: empty/loading/error/success states, keyboard accessibility, responsive checks, zero dead buttons, honest labeled demo data, RTL logical properties. Use for dashboards, apps, tools, forms, and any stateful interface.",
+    when: "Load for dashboards/tools/apps; skip on pure landing or copy tasks. Siblings: temper-ui-taste, temper-motion; temper-audit always last.",
+    markers: ["four states", "dead buttons", "ms-*"],
+  },
+  {
+    name: "temper-copywriting", module: 4, title: "Temper — Human Copywriting",
+    description: "Writes human, concrete copy and bans cliches: headlines, CTAs, microcopy, error messages, multilingual and Persian/RTL copy. Use for landing copy, product copy, marketing text, or rewriting generic AI-sounding text into plain human words.",
+    when: "Load whenever words ship; skip only when copy is out of scope. Siblings: temper-ui-taste, temper-interrogation; temper-audit always last.",
+    markers: ["Banned copy list", "Multilingual"],
+  },
+  {
+    name: "temper-audit", module: 5, title: "Temper — Mandatory Self-Audit Gate",
+    description: "Mandatory final Self-Audit Gate: silent 5-point pass/fail inspection (anti-slop, typography, motion physics, completeness, human copy), competitor-logo test, delivery note. Use last, before delivering any design, motion, app, or copy work. Never skip.",
+    when: "Always loads last, immediately before delivery, after every other temper-* skill. Fix violations before delivering; never apologize for them after.",
+    markers: ["5-point inspection", "competitor", "Delivery note", "canonical banned list"],
+  },
+];
+
+const outputs = [{ rel: "SKILL.md", content: out }];
+outputs.push({
+  rel: "skills/temper/SKILL.md",
+  content: skillFrontmatter("temper",
+    "Temper orchestrator: craft and anti-slop system routing design, motion, app, and copy work to the temper-* skills, with Taste Dials and a mandatory audit gate. Use when the user says 'Boot Temper.' or asks to design, build, animate, audit/retheme, or write copy where quality matters. DO NOT USE FOR pure backend logic, database migrations, DevOps, API plumbing, or unit tests with no UI, motion, or user-facing copy.")
+    + "\n\n" + ORCHESTRATOR + "\n",
+  markers: ["name: temper", "temper-audit", "Boot Temper.", "DO NOT USE FOR", "Taste Dials"],
+});
+const SKILL_BY_MODULE = ["temper-interrogation", "temper-ui-taste", "temper-motion", "temper-app-states", "temper-copywriting", "temper-audit"];
+for (const s of SUBSKILLS) {
+  let body = moduleBody(MODULES[s.module][0]);
+  SKILL_BY_MODULE.forEach((name, i) => {
+    body = body.replace(new RegExp(`\\b[Mm]odule 0${i + 1}\\b`, "g"), "`" + name + "`");
+  });
+  const content = skillFrontmatter(s.name, s.description) + "\n\n" + GENERATED
+    + `\n\n# ${s.title}\n\n**When to load:** ${s.when}\n\n---\n\n` + body + "\n";
+  outputs.push({ rel: `skills/${s.name}/SKILL.md`, content, markers: [`name: ${s.name}`, `version: "${VERSION}"`, ...s.markers] });
+}
+
+// Validate every generated skill before anything touches disk.
+for (const o of outputs) {
+  for (const marker of o.markers ?? [])
+    if (!o.content.includes(marker))
+      fail(`generated ${o.rel} is missing marker ${JSON.stringify(marker)}. Check modules/ and the skill config in this script; nothing was written.`);
+  const desc = o.content.match(/^description: "(.+)"$/m)?.[1] ?? "";
+  if (o.rel.startsWith("skills/") && (desc.length < 80 || desc.length > 420))
+    fail(`generated ${o.rel} description is ${desc.length} chars — keep it crisp (80–420) so agents can route on it; nothing was written.`);
+}
+
+let stale = [];
+for (const o of outputs) {
+  const abs = join(root, o.rel);
+  if (checkOnly) {
+    if (!existsSync(abs) || readFileSync(abs, "utf8") !== o.content) stale.push(o.rel);
+  } else {
+    try { mkdirSync(dirname(abs), { recursive: true }); writeFileSync(abs, o.content); }
+    catch (e) { fail(`cannot write ${o.rel} (${e.message}).`); }
+    console.log(`${o.rel} generated (v${VERSION}, ${o.content.length} chars, ~${Math.round(o.content.length / 4)} tokens at chars/4).`);
+  }
+}
 if (checkOnly) {
-  if (!existsSync(skillPath)) fail("SKILL.md does not exist — run: node scripts/build-skill.mjs");
-  if (readFileSync(skillPath, "utf8") !== out)
-    fail("SKILL.md is stale (modules/ or package.json changed since the last build) — run: node scripts/build-skill.mjs");
-  console.log(`SKILL.md is up to date (v${VERSION}, ${out.length} chars, ~${Math.round(out.length / 4)} tokens at chars/4).`);
-} else {
-  try { writeFileSync(skillPath, out); }
-  catch (e) { fail(`cannot write SKILL.md (${e.message}).`); }
-  console.log(`SKILL.md generated from ${MODULES.length} modules (v${VERSION}, ${out.length} chars, ~${Math.round(out.length / 4)} tokens at chars/4).`);
+  if (stale.length)
+    fail(`stale generated file(s): ${stale.join(", ")} — run: node scripts/build-skill.mjs`);
+  console.log(`All ${outputs.length} generated files up to date (v${VERSION}): SKILL.md + skills/*/SKILL.md.`);
 }

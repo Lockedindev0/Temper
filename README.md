@@ -35,7 +35,7 @@ Most taste skills for agents are fragmented:
 | CLI-heavy toolkits | Need installs and keys before the first useful output; break in chat agents entirely |
 | Copy-only or motion-only packs | Fix one layer while the others stay generic |
 
-Temper is complete and dual-format: a single-file master (`SKILL.md`) for chat agents, and composable modules (`modules/`) for IDE/CLI agents that load only what the task needs. It gives positive art direction, not just bans — and ends with a mandatory self-audit gate the agent must pass before delivering.
+Temper is complete and multi-format: standard Agent Skills (`skills/temper*`, one folder per skill) for IDE/CLI agents that load only what the task needs, a single-file master (`SKILL.md`) for chat agents, and composable modules (`modules/`) as the source of truth both are generated from. It gives positive art direction, not just bans — and ends with a mandatory self-audit gate the agent must pass before delivering.
 
 ## The 4 layers
 
@@ -61,7 +61,8 @@ Quick Modes set starting dials by task type: **Landing** (Minimalism 3–4 · Mo
 The skill is given to an agent so the agent levels up. Two formats, same rules:
 
 - **Single file (`SKILL.md`)** — for chat agents: Meta Muse, Grok bots, and generic chat agents. Copy the whole file, paste it in, say **"Boot Temper."**
-- **Modular (`modules/`)** — for IDE/CLI agents: Claude Code, Cursor, Codex. Drop the folder into the agent's skills/rules location, or reference the modules the task needs (01 interrogation → 02 taste → 03 motion → 04 tool engineering → 05 copy → 06 audit, always last).
+- **Agent Skills (`skills/`)** — standard format for IDE/CLI agents: Claude Code, Cursor, Codex. Seven independent skills; the agent loads only what the task needs, `temper-audit` always last.
+- **Modular (`modules/`)** — the source of truth the skills and master are generated from; reference modules directly if your agent prefers plain files.
 
 Any other AI agent works the same way: give it `SKILL.md`, or the modules in order.
 
@@ -81,16 +82,33 @@ npx skills add Lockedindev0/Temper
 
 Repository: [github.com/Lockedindev0/Temper](https://github.com/Lockedindev0/Temper). `npx skills add` is purely an optional installer for agents that support skills.sh; the skill itself has zero runtime dependencies — it is Markdown an agent reads.
 
-**Claude Code:** copy `SKILL.md` into your skills folder as `temper/SKILL.md` for auto-invoke, or paste this into `CLAUDE.md` for conditional module loading:
+### Agent Skills (standard format)
+
+Temper ships as seven standard Agent Skills under [`skills/`](skills/temper/SKILL.md), each a folder with its own `SKILL.md` and auto-trigger description:
+
+| Skill | Loads when |
+|---|---|
+| `temper` | Orchestrator — "Boot Temper.", routing, Taste Dials summary, delivery note |
+| `temper-interrogation` | Start of any task: brief, Taste Dials, Quick Modes, reference grammar |
+| `temper-ui-taste` | Designing/redesigning UI: hard bans, exceptions, art direction, RTL/Persian |
+| `temper-motion` | Animating or reviewing motion: easing, springs, reduced-motion |
+| `temper-app-states` | Dashboards/tools/apps: states, keyboard a11y, zero dead buttons |
+| `temper-copywriting` | Headlines, CTAs, microcopy, rewriting generic copy |
+| `temper-audit` | Always last, before delivery: 5-point gate, competitor-logo test |
+
+Install: `npx skills add Lockedindev0/Temper`, or copy the folders manually — Claude Code: `cp -r skills/* ~/.claude/skills/`; Cursor: copy [`.cursor/rules/temper.mdc`](.cursor/rules/temper.mdc) into `.cursor/rules/` (it routes to the skills); Codex: reference `skills/` from `AGENTS.md` (block below). The root `SKILL.md` remains the single-file master for chat agents.
+
+**Claude Code:** `cp -r skills/* ~/.claude/skills/` for auto-invoke of all seven skills, or paste this into `CLAUDE.md` for conditional loading:
 
 ```markdown
 ## Temper (design, motion, tools, copy)
-Wake phrase: "Boot Temper." Skill folder: temper/ (SKILL.md + modules/).
-Load only what the task needs, module 06 always last:
-- Landing: modules/01, 02, 03, 05, 06 · Dashboard/tool: 01, 02, 03, 04, 06
-- Copy-only: 01, 02, 05, 06 · Motion-only: 03, 06 · Audit/Retheme: all
-- RTL/Persian surface: add 02 and 05. Never load all modules by default.
-Never deliver without the module 06 Self-Audit Gate.
+Wake phrase: "Boot Temper." Skills: temper (orchestrator) + temper-* in skills/.
+Load only what the task needs, temper-audit always last:
+- Landing: interrogation, ui-taste, motion, copywriting, audit
+- Dashboard/tool: interrogation, ui-taste, motion, app-states, audit
+- Copy-only: interrogation, ui-taste, copywriting, audit · Motion-only: motion, audit
+- Audit/Retheme: all · RTL/Persian: add ui-taste and copywriting
+Never deliver without the temper-audit Self-Audit Gate.
 ```
 
 **Cursor:** copy [`.cursor/rules/temper.mdc`](.cursor/rules/temper.mdc) from this repo into your project's `.cursor/rules/`. It carries the routing table and non-negotiables, scoped to frontend/UI/copy files, `alwaysApply: false`.
@@ -99,9 +117,11 @@ Never deliver without the module 06 Self-Audit Gate.
 
 ```markdown
 ## Temper (design, motion, tools, copy)
-Wake phrase: "Boot Temper." Read temper/SKILL.md, or load modules conditionally:
-landing 01/02/03/05/06, dashboard 01/02/03/04/06, copy-only 01/02/05/06,
-motion-only 03/06, audit/retheme all, RTL add 02/05. Module 06 always last.
+Wake phrase: "Boot Temper." Load skills/temper for routing, then only the
+temper-* skills the task needs (landing: interrogation/ui-taste/motion/
+copywriting/audit; dashboard: interrogation/ui-taste/motion/app-states/audit;
+copy-only: interrogation/ui-taste/copywriting/audit; motion-only: motion/audit;
+audit/retheme: all; RTL: add ui-taste/copywriting). temper-audit always last.
 Never deliver without the Self-Audit Gate.
 ```
 
@@ -120,8 +140,15 @@ Approximate tokens, measured at chars ÷ 4 on the shipped files. Modular agents 
 | `modules/04-app-and-tool-engineering.md` | 2,840 |
 | `modules/05-human-copywriting.md` | 2,480 |
 | `modules/06-self-audit-gate.md` | 3,020 |
+| `skills/temper/SKILL.md` (orchestrator) | 880 |
+| `skills/temper-interrogation/SKILL.md` | 2,710 |
+| `skills/temper-ui-taste/SKILL.md` | 4,080 |
+| `skills/temper-motion/SKILL.md` | 2,560 |
+| `skills/temper-app-states/SKILL.md` | 2,880 |
+| `skills/temper-copywriting/SKILL.md` | 2,530 |
+| `skills/temper-audit/SKILL.md` | 3,070 |
 
-Routing keeps typical loads far below the master: copy-only ≈ 12,170, landing ≈ 14,690, motion-only ≈ 5,540. `SKILL.md` is generated from `modules/` by `scripts/build-skill.mjs`; edit modules, never the master.
+Routing is the progressive-disclosure payoff: with the orchestrator included, copy-only ≈ 13,270, landing ≈ 15,830, motion-only ≈ 6,510 — against 17,620 for the monolith. `SKILL.md` and `skills/*/SKILL.md` are generated from `modules/` by `scripts/build-skill.mjs`; edit modules, never the generated files.
 
 > **Context warning:** the single-file master is ~17.6k tokens. In a long session, instructions in the middle can be dropped or ignored ("lost in the middle") — the Self-Audit Gate is the first casualty. Load only the routed modules for the task, keep module 06 last, and re-anchor long sessions with the wake phrase plus dials. Practical guidance: [`USAGE.md`](USAGE.md).
 
@@ -146,7 +173,15 @@ temper/
 ├── README.md          ← you are here (translations: README.fa.md · README.zh-CN.md · README.ar.md · README.es.md · README.tr.md · README.ru.md · README.ja.md)
 ├── QUICKSTART.md      ← zero to "Boot Temper." in under 30 seconds
 ├── USAGE.md           ← routing, re-anchoring, failure modes, when not to use
-├── SKILL.md           ← single-file master skill (all 4 layers, paste-ready)
+├── SKILL.md           ← single-file master skill (all 4 layers, paste-ready, for chat agents)
+├── skills/            ← standard Agent Skills, generated from modules/
+│   ├── temper/SKILL.md                 ← orchestrator: routing, dials, delivery note
+│   ├── temper-interrogation/SKILL.md   ← brief, Taste Dials, Quick Modes
+│   ├── temper-ui-taste/SKILL.md        ← hard bans, exceptions, RTL/Persian
+│   ├── temper-motion/SKILL.md          ← easing, springs, reduced-motion
+│   ├── temper-app-states/SKILL.md      ← states, a11y, zero dead buttons
+│   ├── temper-copywriting/SKILL.md     ← human copy, banned list
+│   └── temper-audit/SKILL.md           ← mandatory gate, always last
 ├── modules/
 │   ├── 01-interrogation-and-dials.md
 │   ├── 02-ui-taste-and-anti-slop.md
@@ -171,7 +206,7 @@ temper/
 │   ├── motion-demo.gif
 │   └── demo/          ← raw vs Temper demo pages behind the screenshots
 ├── scripts/
-│   └── build-skill.mjs ← compiles SKILL.md from modules/ (Node built-ins only; --check verifies)
+│   └── build-skill.mjs ← compiles SKILL.md + skills/*/SKILL.md from modules/ (Node built-ins only; --check verifies)
 ├── package.json       ← repo tooling only: version source + build/check scripts, zero dependencies
 ├── .cursor/rules/
 │   └── temper.mdc     ← ready Cursor rule with routing table

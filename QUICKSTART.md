@@ -21,19 +21,34 @@ Repository: [github.com/Lockedindev0/Temper](https://github.com/Lockedindev0/Tem
 purely an optional installer for agents that support skills.sh; the skill
 itself has zero runtime dependencies. Then say: **Boot Temper.**
 
+## Agent Skills (Claude Code, Cursor, Codex)
+
+Temper ships as seven standard Agent Skills in `skills/`: `temper`
+(orchestrator), `temper-interrogation`, `temper-ui-taste`, `temper-motion`,
+`temper-app-states`, `temper-copywriting`, `temper-audit` (always last).
+Install with `npx skills add Lockedindev0/Temper`, or copy manually:
+
+```bash
+cp -r skills/* ~/.claude/skills/   # Claude Code
+```
+
+Cursor: copy `.cursor/rules/temper.mdc` into `.cursor/rules/` (below).
+Codex: reference `skills/` from `AGENTS.md` (below). The agent loads only
+the skills the task needs; `temper-audit` always loads last.
+
 ## Claude Code
 
-Copy `SKILL.md` to your skills folder as `temper/SKILL.md` for auto-invoke,
-or paste into `CLAUDE.md`:
+Or paste into `CLAUDE.md` for conditional loading:
 
 ```markdown
 ## Temper (design, motion, tools, copy)
-Wake phrase: "Boot Temper." Skill folder: temper/ (SKILL.md + modules/).
-Load only what the task needs, module 06 always last:
-- Landing: modules/01, 02, 03, 05, 06 · Dashboard/tool: 01, 02, 03, 04, 06
-- Copy-only: 01, 02, 05, 06 · Motion-only: 03, 06 · Audit/Retheme: all
-- RTL/Persian surface: add 02 and 05. Never load all modules by default.
-Never deliver without the module 06 Self-Audit Gate.
+Wake phrase: "Boot Temper." Skills: temper (orchestrator) + temper-* in skills/.
+Load only what the task needs, temper-audit always last:
+- Landing: interrogation, ui-taste, motion, copywriting, audit
+- Dashboard/tool: interrogation, ui-taste, motion, app-states, audit
+- Copy-only: interrogation, ui-taste, copywriting, audit · Motion-only: motion, audit
+- Audit/Retheme: all · RTL/Persian: add ui-taste and copywriting
+Never deliver without the temper-audit Self-Audit Gate.
 ```
 
 ## Cursor
@@ -48,18 +63,20 @@ Paste into `AGENTS.md`:
 
 ```markdown
 ## Temper (design, motion, tools, copy)
-Wake phrase: "Boot Temper." Read temper/SKILL.md, or load modules conditionally:
-landing 01/02/03/05/06, dashboard 01/02/03/04/06, copy-only 01/02/05/06,
-motion-only 03/06, audit/retheme all, RTL add 02/05. Module 06 always last.
+Wake phrase: "Boot Temper." Load skills/temper for routing, then only the
+temper-* skills the task needs (landing: interrogation/ui-taste/motion/
+copywriting/audit; dashboard: interrogation/ui-taste/motion/app-states/audit;
+copy-only: interrogation/ui-taste/copywriting/audit; motion-only: motion/audit;
+audit/retheme: all; RTL: add ui-taste/copywriting). temper-audit always last.
 Never deliver without the Self-Audit Gate.
 ```
 
 Any AI agent works the same way.
 
-> **Context warning:** `SKILL.md` is ~17.6k tokens. In a long session, instructions in the middle can be dropped or ignored ("lost in the middle") — the Self-Audit Gate is the first casualty. Load only the routed modules for the task, keep module 06 last, and re-anchor long sessions with **"Boot Temper."** plus the dials. See [`USAGE.md`](USAGE.md).
+> **Context warning:** `SKILL.md` is ~17.6k tokens. In a long session, instructions in the middle can be dropped or ignored ("lost in the middle") — the Self-Audit Gate is the first casualty. Load only the routed skills/modules for the task, keep temper-audit (module 06) last, and re-anchor long sessions with **"Boot Temper."** plus the dials. See [`USAGE.md`](USAGE.md).
 
 ## Then what
 
 - Dials too quiet or too loud? Say "Boldness 5, Motion 2" — the agent re-locks.
 - Have a reference you like? Paste it. The agent extracts grammar, never clones.
-- Full rules: [`SKILL.md`](SKILL.md) · Practical usage: [`USAGE.md`](USAGE.md) · Modules: [`modules/`](modules/01-interrogation-and-dials.md) · Examples: [`examples/`](examples/01-landing-page-before-after.md)
+- Full rules: [`SKILL.md`](SKILL.md) · Skills: [`skills/temper/SKILL.md`](skills/temper/SKILL.md) · Practical usage: [`USAGE.md`](USAGE.md) · Modules: [`modules/`](modules/01-interrogation-and-dials.md) · Examples: [`examples/`](examples/01-landing-page-before-after.md)

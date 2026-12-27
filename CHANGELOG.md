@@ -2,6 +2,21 @@
 
 All notable changes to Temper are listed here. Versions follow semantic versioning: rule changes that alter agent behavior bump the minor version; wording fixes bump the patch version.
 
+## 1.4.0
+
+Standard Agent Skills format. Temper now ships as seven independently loadable skills under `skills/`, generated from the same `modules/` source of truth; no rule was removed or softened.
+
+### Added
+
+- **`skills/` — seven standard Agent Skills**, each a folder with `SKILL.md`, spec frontmatter (`name` matching the folder, what+when `description` for auto-trigger, `license: MIT`, `metadata.version`), and a generated-file comment: `temper` (orchestrator: routing table, Taste Dials summary, delivery note, DO NOT USE FOR boundary), `temper-interrogation`, `temper-ui-taste`, `temper-motion`, `temper-app-states`, `temper-copywriting`, `temper-audit` (always last). Cross-references inside skill bodies point at sibling skills by name.
+- **Agent Skills install docs** in README (mirrored in all 7 translations), QUICKSTART, and USAGE: `npx skills add Lockedindev0/Temper`, manual `cp -r skills/* ~/.claude/skills/` for Claude Code, Cursor rule, Codex `AGENTS.md` reference. Root `SKILL.md` remains the single-file master for chat agents.
+- **Per-skill token budget** in README: orchestrator ≈ 880, sub-skills ≈ 2,530–4,080; routed loads with orchestrator — copy-only ≈ 13,270, landing ≈ 15,830, motion-only ≈ 6,510, against 17,620 for the monolith.
+
+### Changed
+
+- **`scripts/build-skill.mjs`** now also generates `skills/*/SKILL.md` from `modules/` plus per-skill config in the script, validates each skill (name, version, load-bearing markers, description length), and `--check` covers all 8 generated files. Error handling unchanged.
+- `.cursor/rules/temper.mdc` routes to `skills/`; CONTRIBUTING states modules remain the source and the build generates root + skills.
+
 ## 1.3.1
 
 Review-fix pass: honest evaluation framing, hardened build script, context warnings, stated-deviation exceptions. No ban was softened; the exception path requires an explicit reason recorded in the delivery note.

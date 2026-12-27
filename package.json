@@ -1,1 +1,10 @@
-{"description":"Repo tooling only — the distributed skill is pure Markdown with zero runtime dependencies.","name":"temper","private":true,"scripts":{"build":"node scripts/build-skill.mjs","check":"node scripts/build-skill.mjs --check"},"version":"1.3.1"}
+{
+  "description": "Repo tooling only \u2014 the distributed skill is pure Markdown with zero runtime dependencies.",
+  "name": "temper",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-skill.mjs",
+    "check": "node scripts/build-skill.mjs --check"
+  },
+  "version": "1.4.0"
+}

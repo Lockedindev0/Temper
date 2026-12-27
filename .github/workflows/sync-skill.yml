@@ -1,4 +1,4 @@
-name: Sync SKILL.md
+name: Sync generated skills
 
 on:
   push:
@@ -14,16 +14,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile SKILL.md from modules/
+      - name: Compile SKILL.md + skills/*/SKILL.md from modules/
         run: node scripts/build-skill.mjs
       - name: Commit if changed
         run: |
-          if git diff --quiet SKILL.md; then
-            echo "SKILL.md already in sync."
+          if [ -z "$(git status --porcelain SKILL.md skills/)" ]; then
+            echo "Generated skills already in sync."
           else
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add SKILL.md
-            git commit -m "Sync SKILL.md from modules/"
+            git add SKILL.md skills/
+            git commit -m "Sync generated skills from modules/"
             git push
           fi

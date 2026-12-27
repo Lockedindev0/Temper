@@ -109,6 +109,12 @@ Never deliver without the Self-Audit Gate.
 
 برای کوتاه‌ترین مسیر، [`QUICKSTART.md`](QUICKSTART.md) را ببینید.
 
+### اسکیل‌های ایجنت (فرمت استاندارد)
+
+Temper به‌صورت هفت اسکیل استاندارد Agent Skills در [`skills/`](skills/temper/SKILL.md) منتشر می‌شود؛ هرکدام پوشه‌ای با `SKILL.md` و توضیح فعال‌سازی خودکار خودش: `temper` (هماهنگ‌کننده: مسیریابی، پیچ‌های سلیقه، یادداشت تحویل)، `temper-interrogation` (شروع هر کار: بریف و پیچ‌ها)، `temper-ui-taste` (طراحی رابط: ممنوعیت‌ها، استثناها، راست‌به‌چپ/فارسی)، `temper-motion` (انیمیشن و موشن)، `temper-app-states` (داشبورد و ابزار: وضعیت‌ها و دسترس‌پذیری)، `temper-copywriting` (متن انسانی)، و `temper-audit` (همیشه آخر، پیش از تحویل).
+
+نصب: `npx skills add Lockedindev0/Temper` یا کپی دستی پوشه‌ها — Claude Code: ‏`cp -r skills/* ~/.claude/skills/`؛ ‏Cursor: فایل [`.cursor/rules/temper.mdc`](.cursor/rules/temper.mdc) را در `.cursor/rules/` کپی کنید؛ Codex: از `AGENTS.md` به `skills/` ارجاع بدهید. فایل `SKILL.md` در ریشه، فایل اصلی تک‌فایلی برای ایجنت‌های چتی باقی می‌ماند.
+
 ## بودجهٔ توکن
 
 توکن‌ها تقریبی‌اند و با تقسیم تعداد نویسه‌ها بر 4 روی فایل‌های منتشرشده اندازه‌گیری شده‌اند. ایجنت‌های ماژولار فقط برای ماژول‌هایی هزینه می‌دهند که بارگذاری می‌کنند؛ ایجنت‌های چتی مجموع تک‌فایل را یک بار در هر نشست می‌پردازند.
@@ -122,8 +128,15 @@ Never deliver without the Self-Audit Gate.
 | `modules/04-app-and-tool-engineering.md` | 2,840 |
 | `modules/05-human-copywriting.md` | 2,480 |
 | `modules/06-self-audit-gate.md` | 3,020 |
+| `skills/temper/SKILL.md` | 880 |
+| `skills/temper-interrogation/SKILL.md` | 2,710 |
+| `skills/temper-ui-taste/SKILL.md` | 4,080 |
+| `skills/temper-motion/SKILL.md` | 2,560 |
+| `skills/temper-app-states/SKILL.md` | 2,880 |
+| `skills/temper-copywriting/SKILL.md` | 2,530 |
+| `skills/temper-audit/SKILL.md` | 3,070 |
 
-مسیریابی، بارگذاری‌های معمول را خیلی پایین‌تر از فایل اصلی نگه می‌دارد: فقط متن ≈ 12,170، صفحهٔ فرود ≈ 14,690، فقط موشن ≈ 5,540. فایل `SKILL.md` از روی `modules/` با `scripts/build-skill.mjs` ساخته می‌شود؛ ماژول‌ها را ویرایش کنید، هیچ‌وقت فایل اصلی را نه.
+مسیریابی، بارگذاری‌های معمول را خیلی پایین‌تر از فایل اصلی نگه می‌دارد: فقط متن ≈ 13,270، صفحهٔ فرود ≈ 15,830، فقط موشن ≈ 6,510. فایل `SKILL.md` از روی `modules/` با `scripts/build-skill.mjs` ساخته می‌شود؛ ماژول‌ها را ویرایش کنید، هیچ‌وقت فایل اصلی را نه.
 
 ## این اسکیل چه هست / چه نیست
 
@@ -153,6 +166,14 @@ temper/
 ├── README.ja.md       ← ترجمهٔ ژاپنی
 ├── QUICKSTART.md      ← از صفر تا "Boot Temper." در کمتر از 30 ثانیه
 ├── SKILL.md           ← اسکیل اصلی تک‌فایلی (هر 4 لایه، آمادهٔ پیست)
+├── skills/            ← Agent Skills
+│   ├── temper/SKILL.md
+│   ├── temper-interrogation/SKILL.md
+│   ├── temper-ui-taste/SKILL.md
+│   ├── temper-motion/SKILL.md
+│   ├── temper-app-states/SKILL.md
+│   ├── temper-copywriting/SKILL.md
+│   └── temper-audit/SKILL.md
 ├── modules/
 │   ├── 01-interrogation-and-dials.md
 │   ├── 02-ui-taste-and-anti-slop.md

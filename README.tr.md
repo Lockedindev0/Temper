@@ -107,6 +107,12 @@ Never deliver without the Self-Audit Gate.
 
 En kısa yol için [`QUICKSTART.md`](QUICKSTART.md) dosyasına bakın.
 
+### Agent Skills (standart format)
+
+Temper, [`skills/`](skills/temper/SKILL.md) altında yedi standart Agent Skill olarak dağıtılır; her birinin kendi klasörü, `SKILL.md` dosyası ve otomatik tetikleme açıklaması vardır: `temper` (orkestratör: yönlendirme, zevk kadranları, teslim notu), `temper-interrogation` (her görevin başlangıcı: brief ve kadranlar), `temper-ui-taste` (arayüz tasarımı: yasaklamalar, istisnalar, RTL/Farsça), `temper-motion` (hareket), `temper-app-states` (paneller ve araçlar: durumlar ve erişilebilirlik), `temper-copywriting` (insani metin) ve `temper-audit` (her zaman son, teslimden önce).
+
+Kurulum: `npx skills add Lockedindev0/Temper` ya da klasörleri elle kopyalayın — Claude Code: `cp -r skills/* ~/.claude/skills/`; Cursor: [`.cursor/rules/temper.mdc`](.cursor/rules/temper.mdc) dosyasını `.cursor/rules/` içine kopyalayın; Codex: `AGENTS.md` içinden `skills/` klasörüne başvurun. Kökteki `SKILL.md`, sohbet agent'ları için tek dosyalık ana beceri olarak kalır.
+
 ## Token Bütçesi
 
 Yaklaşık token sayıları, yayımlanan dosyalarda karakter ÷ 4 ile ölçülmüştür. Modüler agent'lar yalnızca yükledikleri modüller için öder; sohbet agent'ları tek dosya toplamını oturum başına bir kez öder.
@@ -120,8 +126,15 @@ Yaklaşık token sayıları, yayımlanan dosyalarda karakter ÷ 4 ile ölçülm�
 | `modules/04-app-and-tool-engineering.md` | 2,840 |
 | `modules/05-human-copywriting.md` | 2,480 |
 | `modules/06-self-audit-gate.md` | 3,020 |
+| `skills/temper/SKILL.md` | 880 |
+| `skills/temper-interrogation/SKILL.md` | 2,710 |
+| `skills/temper-ui-taste/SKILL.md` | 4,080 |
+| `skills/temper-motion/SKILL.md` | 2,560 |
+| `skills/temper-app-states/SKILL.md` | 2,880 |
+| `skills/temper-copywriting/SKILL.md` | 2,530 |
+| `skills/temper-audit/SKILL.md` | 3,070 |
 
-Yönlendirme, tipik yükleri ana dosyanın çok altında tutar: yalnızca metin ≈ 12,170, açılış sayfası ≈ 14,690, yalnızca hareket ≈ 5,540. `SKILL.md`, `modules/` klasöründen `scripts/build-skill.mjs` ile üretilir; modülleri düzenleyin, ana dosyayı asla.
+Yönlendirme, tipik yükleri ana dosyanın çok altında tutar: yalnızca metin ≈ 13,270, açılış sayfası ≈ 15,830, yalnızca hareket ≈ 6,510. `SKILL.md`, `modules/` klasöründen `scripts/build-skill.mjs` ile üretilir; modülleri düzenleyin, ana dosyayı asla.
 
 ## Bu nedir / ne değildir?
 
@@ -151,6 +164,14 @@ temper/
 ├── README.ja.md       ← Japonca çeviri
 ├── QUICKSTART.md      ← sıfırdan "Boot Temper." noktasına 30 saniyeden kısa sürede
 ├── SKILL.md           ← tek dosyalık ana beceri (4 katmanın tamamı, yapıştırmaya hazır)
+├── skills/            ← Agent Skills
+│   ├── temper/SKILL.md
+│   ├── temper-interrogation/SKILL.md
+│   ├── temper-ui-taste/SKILL.md
+│   ├── temper-motion/SKILL.md
+│   ├── temper-app-states/SKILL.md
+│   ├── temper-copywriting/SKILL.md
+│   └── temper-audit/SKILL.md
 ├── modules/
 │   ├── 01-interrogation-and-dials.md
 │   ├── 02-ui-taste-and-anti-slop.md

@@ -109,6 +109,12 @@ Never deliver without the Self-Audit Gate.
 
 لأقصر طريق، انظر [`QUICKSTART.md`](QUICKSTART.md).
 
+### مهارات الوكيل (الصيغة القياسية)
+
+يُوزَّع Temper في صورة سبع مهارات قياسية من نوع Agent Skills داخل [`skills/`](skills/temper/SKILL.md)، لكلٍّ منها مجلدها وملف `SKILL.md` ووصف التفعيل التلقائي الخاص بها: `temper` (المنسّق: التوجيه ومؤشرات الذوق وملاحظة التسليم)، `temper-interrogation` (بداية كل مهمة: الموجز والمؤشرات)، `temper-ui-taste` (تصميم الواجهات: المحظورات والاستثناءات وRTL)، `temper-motion` (الحركة)، `temper-app-states` (لوحات المعلومات والأدوات: الحالات وإمكانية الوصول)، `temper-copywriting` (النصوص البشرية)، و`temper-audit` (دائمًا أخيرًا، قبل التسليم).
+
+التثبيت: `npx skills add Lockedindev0/Temper` أو انسخ المجلدات يدويًا — Claude Code: ‏`cp -r skills/* ~/.claude/skills/`؛ ‏Cursor: انسخ [`.cursor/rules/temper.mdc`](.cursor/rules/temper.mdc) إلى `.cursor/rules/`؛ Codex: أشر إلى `skills/` من `AGENTS.md`. يبقى ملف `SKILL.md` في الجذر هو الملف الرئيسي الواحد لوكلاء المحادثة.
+
 ## ميزانية التوكنات
 
 الأعداد تقريبية، قِيست بقسمة عدد الأحرف على 4 في الملفات المنشورة. وكلاء الوحدات يدفعون فقط مقابل الوحدات التي يحمّلونها؛ أما وكلاء المحادثة فيدفعون مجموع الملف الواحد مرة واحدة في كل جلسة.
@@ -122,8 +128,15 @@ Never deliver without the Self-Audit Gate.
 | `modules/04-app-and-tool-engineering.md` | 2,840 |
 | `modules/05-human-copywriting.md` | 2,480 |
 | `modules/06-self-audit-gate.md` | 3,020 |
+| `skills/temper/SKILL.md` | 880 |
+| `skills/temper-interrogation/SKILL.md` | 2,710 |
+| `skills/temper-ui-taste/SKILL.md` | 4,080 |
+| `skills/temper-motion/SKILL.md` | 2,560 |
+| `skills/temper-app-states/SKILL.md` | 2,880 |
+| `skills/temper-copywriting/SKILL.md` | 2,530 |
+| `skills/temper-audit/SKILL.md` | 3,070 |
 
-يبقي التوجيه الأحمال المعتادة أدنى بكثير من الملف الرئيسي: نصوص فقط ≈ 12,170، وصفحة هبوط ≈ 14,690، وحركة فقط ≈ 5,540. يُولَّد `SKILL.md` من `modules/` بواسطة `scripts/build-skill.mjs`؛ عدّل الوحدات، ولا تعدّل الملف الرئيسي أبدًا.
+يبقي التوجيه الأحمال المعتادة أدنى بكثير من الملف الرئيسي: نصوص فقط ≈ 13,270، وصفحة هبوط ≈ 15,830، وحركة فقط ≈ 6,510. يُولَّد `SKILL.md` من `modules/` بواسطة `scripts/build-skill.mjs`؛ عدّل الوحدات، ولا تعدّل الملف الرئيسي أبدًا.
 
 ## ما هذه المهارة / ما ليست عليه
 
@@ -153,6 +166,14 @@ temper/
 ├── README.ja.md       ← الترجمة اليابانية
 ├── QUICKSTART.md      ← من الصفر إلى "Boot Temper." في أقل من 30 ثانية
 ├── SKILL.md           ← المهارة الرئيسية في ملف واحد (الطبقات الأربع كلها، جاهزة للصق)
+├── skills/            ← Agent Skills
+│   ├── temper/SKILL.md
+│   ├── temper-interrogation/SKILL.md
+│   ├── temper-ui-taste/SKILL.md
+│   ├── temper-motion/SKILL.md
+│   ├── temper-app-states/SKILL.md
+│   ├── temper-copywriting/SKILL.md
+│   └── temper-audit/SKILL.md
 ├── modules/
 │   ├── 01-interrogation-and-dials.md
 │   ├── 02-ui-taste-and-anti-slop.md
